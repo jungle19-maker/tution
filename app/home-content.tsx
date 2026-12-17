@@ -1,124 +1,2096 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import Image from "next/image";
+import Link from "next/link";
+import { AnimatePresence, MotionConfig, motion, useReducedMotion } from "framer-motion";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowDown, ArrowRight, Atom, Award, BookOpen, Check, FlaskConical, GraduationCap, Heart, Languages, Lightbulb, MapPin, Menu, MessageCircle, Microscope, Pencil, Phone, Quote, Sparkles, Star, X } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  Atom,
+  Award,
+  BookOpen,
+  Calculator,
+  Check,
+  CheckCircle2,
+  ChevronDown,
+  ExternalLink,
+  FlaskConical,
+  GraduationCap,
+  Heart,
+  Languages,
+  Lightbulb,
+  Loader2,
+  MapPin,
+  Medal,
+  Menu,
+  MessageCircle,
+  Microscope,
+  Monitor,
+  Pencil,
+  Phone,
+  Play,
+  Quote,
+  Sparkles,
+  Star,
+  Trophy,
+  UserRound,
+  X,
+} from "lucide-react";
+import {
+  achievementPlaceholders,
+  faqs,
+  personalizedCourses,
+  testimonials,
+} from "./site-content";
 
-type Language = "en" | "hi";
 type IconType = typeof BookOpen;
 
-const copy = {
-  en: {
-    nav: ["Home", "About Us", "Courses", "Features", "Results", "Gallery", "Contact Us"], admission: "Admissions open", heroEyebrow: "A brighter start begins here", heroTitle: "Build Your Future With RISHI CLASSES", heroDescription: "Quality education for Classes 1st to 10th, in English & Hindi Medium—with a special focus on Science and Mathematics.", explore: "Explore courses", enroll: "Enroll now", trusted: "Learning that feels personal",
-    aboutLabel: "A little about us", aboutTitle: "Good learning starts with the right foundation.", aboutBody: "At RISHI CLASSES, we make learning clear, encouraging and meaningful. Every student deserves the time and guidance to ask questions, understand concepts and grow with confidence.", aboutPoints: ["Classes 1st–10th", "English & Hindi Medium", "Concept-based learning", "Individual student attention", "Strong foundations in Maths & Science"],
-    coursesLabel: "Learning pathways", coursesTitle: "The right support for every step.", coursesBody: "Focused teaching that meets students where they are—and helps them move forward.", learnMore: "Learn more",
-    featuresLabel: "The RISHI difference", featuresTitle: "Small things that make a big difference.", featureBody: "A caring, consistent approach helps students feel confident inside and outside the classroom.", features: ["Personal Attention", "Weekly Tests", "Science & Maths Special", "English & Hindi Medium", "Concept-Based Learning", "Supportive Environment"], featureDetails: ["Guidance shaped around each student's learning needs.", "A short test every Saturday to practise and reflect.", "Extra focus on building strong foundations in both subjects.", "Learn comfortably in the medium that works for your family.", "Understand the why—not just the answer.", "A welcoming space where questions are always encouraged."],
-    stats: ["Classes covered", "Teaching mediums", "Regular practice"], statValues: ["1st–10th", "2", "Every Saturday"], resultsLabel: "Progress worth celebrating", resultsTitle: "Every student's growth matters.", resultsBody: "We believe success looks different for every learner. This space will celebrate real student milestones as they happen.", resultsCards: ["Student achievements", "Examination results", "Student stories"], sample: "Sample placeholder · Replace with verified details",
-    galleryLabel: "A glimpse inside", galleryTitle: "Learning, together.", galleryBody: "A peek at the people, moments and activities that make our classroom special.", galleryItems: ["Our classroom", "Learning in action", "Student activities", "Celebrations", "Learning moments", "School events"],
-    trialEyebrow: "A little extra welcome", trialTitle: "1 WEEK FREE CLASSES FOR NEW JOINING", trialBody: "Come meet us, explore our teaching style and find the right fit for your child.", contactLabel: "Come say hello", contactTitle: "Let's talk about their next step.", contactBody: "Questions about classes or admissions? We would be happy to help.", address: "2nd Floor, Sagar B Building, Amaliya, Dabhel", phone: "Call us", whatsapp: "WhatsApp us", mapPlaceholder: "Map preview placeholder · Amaliya, Dabhel",
-    footerTag: "Better Learning, Brighter Future", quickLinks: "Quick links", contactUs: "Contact", made: "Helping young minds grow, one lesson at a time.", formTitle: "Start a conversation", formBody: "Share a few details and continue your enquiry on WhatsApp.", studentName: "Student name", parentName: "Parent / guardian name", mobile: "Mobile number", classLabel: "Class", medium: "Preferred medium", subjects: "Subjects interested in", message: "Anything else you'd like us to know?", send: "Continue on WhatsApp", invalidPhone: "Enter a valid 10-digit mobile number.", select: "Choose one", hindi: "Hindi Medium", english: "English Medium", close: "Close form", subjectOptions: ["Mathematics", "Science", "All subjects"], whatsappNote: "Your details will be shared with RISHI CLASSES through WhatsApp.", lightboxClose: "Close image preview", viewImage: "View image placeholder",
-  },
-  hi: {
-    nav: ["होम", "हमारे बारे में", "कोर्स", "विशेषताएँ", "परिणाम", "गैलरी", "संपर्क"], admission: "प्रवेश प्रारंभ", heroEyebrow: "उज्ज्वल शुरुआत यहीं से", heroTitle: "रिशि क्लासेस के साथ अपने भविष्य को नई उड़ान दें", heroDescription: "कक्षा 1 से 10 तक गुणवत्तापूर्ण शिक्षा, अंग्रेज़ी एवं हिंदी माध्यम में—विज्ञान और गणित पर विशेष ध्यान के साथ।", explore: "कोर्स देखें", enroll: "अभी प्रवेश लें", trusted: "सीखना, व्यक्तिगत देखभाल के साथ",
-    aboutLabel: "हमारे बारे में", aboutTitle: "अच्छी शिक्षा की शुरुआत मजबूत नींव से होती है।", aboutBody: "रिशि क्लासेस में हम पढ़ाई को सरल, प्रेरक और सार्थक बनाते हैं। हर विद्यार्थी को प्रश्न पूछने, विषय समझने और आत्मविश्वास के साथ आगे बढ़ने के लिए समय और मार्गदर्शन मिलना चाहिए।", aboutPoints: ["कक्षा 1–10 तक", "अंग्रेज़ी एवं हिंदी माध्यम", "अवधारणा-आधारित पढ़ाई", "हर विद्यार्थी पर व्यक्तिगत ध्यान", "गणित एवं विज्ञान की मजबूत नींव"],
-    coursesLabel: "सीखने के रास्ते", coursesTitle: "हर पड़ाव पर सही मार्गदर्शन।", coursesBody: "ऐसी केंद्रित पढ़ाई जो विद्यार्थियों को समझकर आगे बढ़ने में मदद करे।", learnMore: "और जानें",
-    featuresLabel: "रिशि क्लासेस की विशेषता", featuresTitle: "छोटी बातें, बड़ा बदलाव।", featureBody: "देखभाल और निरंतरता से विद्यार्थी कक्षा के भीतर और बाहर आत्मविश्वास महसूस करते हैं।", features: ["व्यक्तिगत ध्यान", "साप्ताहिक टेस्ट", "विज्ञान एवं गणित विशेष", "अंग्रेज़ी एवं हिंदी माध्यम", "अवधारणा-आधारित पढ़ाई", "सहयोगी वातावरण"], featureDetails: ["हर विद्यार्थी की सीखने की ज़रूरत के अनुसार मार्गदर्शन।", "अभ्यास और पुनरावलोकन के लिए हर शनिवार एक छोटा टेस्ट।", "दोनों विषयों की मजबूत नींव पर अतिरिक्त ध्यान।", "परिवार के लिए सुविधाजनक माध्यम में पढ़ें।", "सिर्फ उत्तर नहीं, उसके पीछे का कारण भी समझें।", "ऐसा अपनापन जहाँ प्रश्न पूछने को हमेशा प्रोत्साहन मिले।"],
-    stats: ["कक्षाएँ", "शिक्षण माध्यम", "नियमित अभ्यास"], statValues: ["1–10", "2", "हर शनिवार"], resultsLabel: "प्रगति का उत्सव", resultsTitle: "हर विद्यार्थी की प्रगति मायने रखती है।", resultsBody: "हर विद्यार्थी की सफलता अलग होती है। यहाँ वास्तविक उपलब्धियों को उनके होने पर साझा किया जाएगा।", resultsCards: ["विद्यार्थी उपलब्धियाँ", "परीक्षा परिणाम", "विद्यार्थियों की बातें"], sample: "नमूना स्थान · सत्यापित जानकारी से बदलें",
-    galleryLabel: "कक्षा की झलक", galleryTitle: "साथ मिलकर सीखना।", galleryBody: "हमारी कक्षा को खास बनाने वाले लोगों, पलों और गतिविधियों की एक झलक।", galleryItems: ["हमारी कक्षा", "सीखने के पल", "विद्यार्थी गतिविधियाँ", "उत्सव", "पढ़ाई के पल", "विशेष आयोजन"],
-    trialEyebrow: "आपका स्वागत है", trialTitle: "नए विद्यार्थियों के लिए 1 सप्ताह की निःशुल्क कक्षाएं", trialBody: "हमसे मिलें, पढ़ाने का तरीका जानें और अपने बच्चे के लिए सही विकल्प चुनें।", contactLabel: "आइए, बात करें", contactTitle: "उनके अगले कदम पर चर्चा करें।", contactBody: "कक्षाओं या प्रवेश के बारे में सवाल हैं? हमें आपकी मदद करके खुशी होगी।", address: "दूसरी मंज़िल, सागर बी बिल्डिंग, अमलिया, डाभेल", phone: "कॉल करें", whatsapp: "व्हाट्सऐप करें", mapPlaceholder: "मैप का नमूना · अमलिया, डाभेल",
-    footerTag: "बेहतर शिक्षा, उज्ज्वल भविष्य", quickLinks: "त्वरित लिंक", contactUs: "संपर्क", made: "हर पाठ के साथ नन्हे मनों को आगे बढ़ाते हुए।", formTitle: "बातचीत शुरू करें", formBody: "कुछ जानकारी दें और व्हाट्सऐप पर अपना प्रश्न भेजें।", studentName: "विद्यार्थी का नाम", parentName: "अभिभावक का नाम", mobile: "मोबाइल नंबर", classLabel: "कक्षा", medium: "पसंदीदा माध्यम", subjects: "रुचि के विषय", message: "क्या आप कुछ और बताना चाहेंगे?", send: "व्हाट्सऐप पर आगे बढ़ें", invalidPhone: "कृपया 10 अंकों का सही मोबाइल नंबर लिखें।", select: "चुनें", hindi: "हिंदी माध्यम", english: "अंग्रेज़ी माध्यम", close: "फ़ॉर्म बंद करें", subjectOptions: ["गणित", "विज्ञान", "सभी विषय"], whatsappNote: "आपकी जानकारी व्हाट्सऐप के माध्यम से रिशि क्लासेस को भेजी जाएगी।", lightboxClose: "चित्र पूर्वावलोकन बंद करें", viewImage: "चित्र का नमूना देखें",
-  },
-};
+const PHONE_NUMBER = "6355857469";
+const FORMATTED_PHONE = "+91 6355857469";
+const INSTITUTE_ADDRESS = "2nd Floor, Sagar B Building, Amaliya, Dabhel";
+const MAPS_URL =
+  "https://www.google.com/maps/search/?api=1&query=Sagar+B+Building+Amaliya+Dabhel";
 
-const courseContent: { icon: IconType; title: [string, string]; range: [string, string]; detail: [string, string]; tone: string }[] = [
-  { icon: BookOpen, title: ["Primary Classes", "प्राथमिक कक्षाएँ"], range: ["Classes 1st–5th", "कक्षा 1–5"], detail: ["Strong foundations across core subjects.", "मुख्य विषयों की मजबूत नींव।"], tone: "peach" },
-  { icon: Pencil, title: ["Middle Classes", "माध्यमिक कक्षाएँ"], range: ["Classes 6th–8th", "कक्षा 6–8"], detail: ["Build confidence as subjects grow.", "बढ़ते विषयों के साथ आत्मविश्वास।"], tone: "mint" },
-  { icon: GraduationCap, title: ["Secondary Classes", "हाई स्कूल कक्षाएँ"], range: ["Classes 9th–10th", "कक्षा 9–10"], detail: ["Focused support for important school years.", "स्कूल के अहम वर्षों के लिए केंद्रित मार्गदर्शन।"], tone: "lavender" },
-  { icon: Atom, title: ["Mathematics Special", "गणित विशेष कक्षा"], range: ["Concepts · Practice · Confidence", "अवधारणा · अभ्यास · आत्मविश्वास"], detail: ["Make problem-solving feel approachable.", "गणित के सवालों को सरलता से हल करें।"], tone: "yellow" },
-  { icon: FlaskConical, title: ["Science Special", "विज्ञान विशेष कक्षा"], range: ["Explore · Understand · Apply", "खोजें · समझें · लागू करें"], detail: ["Explore the ideas behind what we observe.", "दिखने वाली चीज़ों के पीछे के विज्ञान को जानें।"], tone: "blue" },
+const navItems = [
+  { id: "home", label: "Home" },
+  { id: "about", label: "About Us" },
+  { id: "courses", label: "Courses" },
+  { id: "features", label: "Features" },
+  { id: "testimonials", label: "Feedback" },
+  { id: "faq", label: "FAQ" },
+  { id: "contact", label: "Contact" },
+] as const;
+
+const courseContent: {
+  icon: IconType;
+  title: string;
+  range: string;
+  detail: string;
+  tone: string;
+}[] = [
+  {
+    icon: BookOpen,
+    title: "Primary Classes",
+    range: "Classes 1st–5th",
+    detail: "Strong foundations across reading, writing, and core subjects.",
+    tone: "peach",
+  },
+  {
+    icon: Pencil,
+    title: "Middle Classes",
+    range: "Classes 6th–8th",
+    detail: "Build steady confidence and clarity as subjects expand.",
+    tone: "mint",
+  },
+  {
+    icon: GraduationCap,
+    title: "Secondary Classes",
+    range: "Classes 9th–10th",
+    detail: "Focused preparation and guided practice for crucial school years.",
+    tone: "lavender",
+  },
+  {
+    icon: Atom,
+    title: "Mathematics Special",
+    range: "Concepts · Practice · Confidence",
+    detail: "Step-by-step problem solving that removes fear of Maths.",
+    tone: "yellow",
+  },
+  {
+    icon: FlaskConical,
+    title: "Science Special",
+    range: "Explore · Understand · Apply",
+    detail: "Clear conceptual understanding of everyday scientific ideas.",
+    tone: "blue",
+  },
 ];
-const featureIcons: IconType[] = [Heart, Check, Microscope, Languages, Lightbulb, Sparkles];
-const galleryTones = ["gallery-gold", "gallery-blue", "gallery-pink", "gallery-green", "gallery-orange", "gallery-lilac"];
 
-function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
+const featuresList = [
+  {
+    icon: Heart,
+    title: "Personal Attention",
+    detail: "Guidance shaped around every student's pace and learning needs.",
+    tag: "Our Priority",
+  },
+  {
+    icon: Check,
+    title: "Weekly Tests",
+    detail: "Short, structured Saturday tests to practice, measure, and reflect.",
+    tag: "Every Saturday",
+  },
+  {
+    icon: Microscope,
+    title: "Science & Maths Special",
+    detail: "Extra focus on building deep, lasting foundations in core subjects.",
+  },
+  {
+    icon: Languages,
+    title: "English & Hindi Medium",
+    detail: "Comfortable medium-specific instruction tailored to each student.",
+  },
+  {
+    icon: Lightbulb,
+    title: "Concept-Based Learning",
+    detail: "Understand the logic and why behind every answer—not rote memorization.",
+  },
+  {
+    icon: Sparkles,
+    title: "Supportive Environment",
+    detail: "A welcoming classroom where asking questions is always encouraged.",
+  },
+];
+
+const statsList = [
+  { value: "1st–10th", label: "Classes Covered" },
+  { value: "2 Mediums", label: "English & Hindi" },
+  { value: "Every Saturday", label: "Weekly Practice Tests" },
+  { value: "7 Days Free", label: "Trial Classes for New Students" },
+];
+
+const resultsCards = [
+  { title: "Student Achievements", icon: Award, tone: 0 },
+  { title: "Examination Results", icon: Star, tone: 1 },
+  { title: "Student Stories", icon: Quote, tone: 2 },
+];
+
+const galleryItems = [
+  { label: "Our Classroom", tone: "gallery-gold", icon: BookOpen },
+  { label: "Learning in Action", tone: "gallery-blue", icon: Lightbulb },
+  { label: "Student Activities", tone: "gallery-pink", icon: Sparkles },
+  { label: "Celebrations", tone: "gallery-green", icon: Heart },
+  { label: "Practice Sessions", tone: "gallery-orange", icon: Pencil },
+  { label: "School Events", tone: "gallery-lilac", icon: GraduationCap },
+];
+
+const mediaItems = [
+  {
+    type: "photo" as const,
+    title: "Classroom Environment",
+    subtitle: "Photos updating soon",
+    icon: BookOpen,
+  },
+  {
+    type: "photo" as const,
+    title: "Interactive Teaching Session",
+    subtitle: "Photos updating soon",
+    icon: GraduationCap,
+  },
+  {
+    type: "video" as const,
+    title: "Classroom Concept Demo",
+    subtitle: "Video showcase updating soon",
+    icon: Play,
+  },
+  {
+    type: "photo" as const,
+    title: "Student Activity & Doubt Clearing",
+    subtitle: "Photos updating soon",
+    icon: Sparkles,
+  },
+  {
+    type: "photo" as const,
+    title: "Academic Celebrations",
+    subtitle: "Photos updating soon",
+    icon: Heart,
+  },
+];
+
+const competitiveExams = [
+  {
+    title: "JEE Preparation",
+    detail: "Engineering entrance exam pathway",
+    eligibility: "Batch & eligibility details to be confirmed",
+    icon: Atom,
+  },
+  {
+    title: "NEET Preparation",
+    detail: "Medical entrance exam pathway",
+    eligibility: "Batch & eligibility details to be confirmed",
+    icon: Microscope,
+  },
+  {
+    title: "Other Competitive Exams",
+    detail: "Additional foundation & entrance programmes",
+    eligibility: "Course schedule details to be confirmed",
+    icon: Award,
+  },
+];
+
+function Reveal({
+  children,
+  className = "",
+  delay = 0,
+}: {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+}) {
   const reduced = useReducedMotion();
-  return <motion.div className={className} initial={{ opacity: 0, y: reduced ? 0 : 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.14 }} transition={{ duration: reduced ? 0.01 : 0.65, delay, ease: [0.22, 1, 0.36, 1] }}>{children}</motion.div>;
+  return (
+    <motion.div
+      className={className}
+      initial={{ opacity: 0, y: reduced ? 0 : 14 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: "some" }}
+      transition={{
+        duration: reduced ? 0.01 : 0.42,
+        delay: Math.min(delay, 0.16),
+        ease: [0.22, 1, 0.36, 1],
+      }}
+    >
+      {children}
+    </motion.div>
+  );
 }
-function Brand() { return <span className="brand-mark" aria-hidden="true"><span className="brand-icon"><BookOpen size={20} strokeWidth={2.2} /></span><span className="brand-name">RISHI<span>CLASSES</span></span></span>; }
+
+function buildWhatsAppUrl(message: string) {
+  return `https://wa.me/91${PHONE_NUMBER}?text=${encodeURIComponent(message)}`;
+}
 
 export default function HomeContent() {
-  const [language, setLanguage] = useState<Language>("en");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
+
   const [formOpen, setFormOpen] = useState(false);
-  const [galleryOpen, setGalleryOpen] = useState<number | null>(null);
-  const [formError, setFormError] = useState("");
+  const [selectedInterest, setSelectedInterest] = useState("All subjects");
+  const [modalNote, setModalNote] = useState("");
+
+  const [galleryOpen, setGalleryOpen] = useState<{
+    title: string;
+    subtitle: string;
+    tone: string;
+    isVideo?: boolean;
+    icon: IconType;
+  } | null>(null);
+
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+
+  const [modalError, setModalError] = useState("");
+  const [modalSubmitting, setModalSubmitting] = useState(false);
+  const [modalSuccessUrl, setModalSuccessUrl] = useState("");
+
+  const [trialError, setTrialError] = useState("");
+  const [trialSubmitting, setTrialSubmitting] = useState(false);
+  const [trialSuccessUrl, setTrialSuccessUrl] = useState("");
+
+  const [feedbackSubmitting, setFeedbackSubmitting] = useState(false);
+  const [feedbackSuccessUrl, setFeedbackSuccessUrl] = useState("");
+
   const heroRef = useRef<HTMLElement>(null);
-  const t = copy[language];
-  const isHindi = language === "hi";
   const prefersReducedMotion = useReducedMotion();
-  const phoneNumber = "6355857469";
+
+  useEffect(() => {
+    document.documentElement.lang = "en";
+  }, []);
+
+  useEffect(() => {
+    const updateScrollState = () => {
+      setScrolled(window.scrollY > 20);
+
+      const nearBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+      if (nearBottom) {
+        setActiveSection("contact");
+        return;
+      }
+
+      const threshold = 150;
+      let current: string = navItems[0].id;
+      for (const item of navItems) {
+        const el = document.getElementById(item.id);
+        if (el && el.getBoundingClientRect().top <= threshold) {
+          current = item.id;
+        }
+      }
+      setActiveSection(current);
+    };
+
+    updateScrollState();
+    window.addEventListener("scroll", updateScrollState, { passive: true });
+    return () => window.removeEventListener("scroll", updateScrollState);
+  }, []);
 
   useEffect(() => {
     if (prefersReducedMotion) return;
     gsap.registerPlugin(ScrollTrigger);
     const ctx = gsap.context(() => {
-      gsap.to(".hero-orbit", { y: -24, rotate: 8, ease: "none", scrollTrigger: { trigger: heroRef.current, start: "top top", end: "bottom top", scrub: 0.7 } });
-      gsap.to(".hero-sparkle", { y: -42, ease: "none", scrollTrigger: { trigger: heroRef.current, start: "top top", end: "bottom top", scrub: 1 } });
+      gsap.to(".hero-orbit", {
+        rotate: 18,
+        y: -14,
+        ease: "none",
+        scrollTrigger: {
+          trigger: heroRef.current,
+          start: "top top",
+          end: "bottom top",
+          scrub: 0.8,
+        },
+      });
+      gsap.to(".hero-sparkle", {
+        y: -26,
+        ease: "none",
+        scrollTrigger: {
+          trigger: heroRef.current,
+          start: "top top",
+          end: "bottom top",
+          scrub: 1,
+        },
+      });
     }, heroRef);
     return () => ctx.revert();
   }, [prefersReducedMotion]);
-  useEffect(() => { document.documentElement.lang = language; }, [language]);
+
   useEffect(() => {
-    if (!formOpen && galleryOpen === null) return;
-    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") { setFormOpen(false); setGalleryOpen(null); } };
+    const hasOverlay = menuOpen || formOpen || galleryOpen !== null;
+    if (!hasOverlay) return;
+
+    const previousOverflow = document.body.style.overflow;
+    if (formOpen || galleryOpen !== null || menuOpen) {
+      document.body.style.overflow = "hidden";
+    }
+
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        setFormOpen(false);
+        setGalleryOpen(null);
+      }
+    };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [formOpen, galleryOpen]);
-  const openForm = () => { setMenuOpen(false); setFormError(""); setFormOpen(true); };
-  const onEnquiry = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const mobile = String(data.get("mobile") ?? "").replace(/\D/g, "");
-    if (mobile.length !== 10) { setFormError(t.invalidPhone); return; }
-    const fields: [string, string][] = isHindi ? [["विद्यार्थी", "student"], ["अभिभावक", "parent"], ["मोबाइल", "mobile"], ["कक्षा", "className"], ["माध्यम", "medium"], ["विषय", "subjects"], ["संदेश", "message"]] : [["Student", "student"], ["Parent/Guardian", "parent"], ["Mobile", "mobile"], ["Class", "className"], ["Medium", "medium"], ["Subjects", "subjects"], ["Message", "message"]];
-    const values: Record<string, string> = { ...Object.fromEntries(data.entries()) as Record<string, string>, mobile };
-    const message = fields.map(([label, key]) => `${label}: ${values[key] || "—"}`).join("\n");
-    window.open(`https://wa.me/91${phoneNumber}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
-    setFormOpen(false); event.currentTarget.reset();
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [menuOpen, formOpen, galleryOpen]);
+
+  const openEnquiryModal = (interest = "All subjects", note = "") => {
+    setMenuOpen(false);
+    setModalError("");
+    setModalSuccessUrl("");
+    setSelectedInterest(interest);
+    setModalNote(note);
+    setFormOpen(true);
   };
-  const sectionLink = (index: number) => `#${["home", "about", "courses", "features", "results", "gallery", "contact"][index]}`;
-  const galleryIcons = [<BookOpen key="book" />, <Lightbulb key="bulb" />, <Sparkles key="spark" />, <Heart key="heart" />, <Pencil key="pencil" />, <GraduationCap key="cap" />];
 
-  return <main className={`site ${isHindi ? "is-hindi" : ""}`}>
-    <header className="site-header"><div className="header-inner"><a className="brand-link" href="#home" aria-label="RISHI CLASSES home"><Brand /></a><nav className={`main-nav ${menuOpen ? "nav-open" : ""}`} aria-label={isHindi ? "मुख्य नेविगेशन" : "Main navigation"}>{t.nav.map((label, index) => <a key={label} href={sectionLink(index)} onClick={() => setMenuOpen(false)}>{label}</a>)}</nav><div className="header-actions"><div className="language-switch" aria-label="Choose language"><button onClick={() => setLanguage("en")} className={!isHindi ? "selected" : ""} aria-pressed={!isHindi}>EN</button><span /><button onClick={() => setLanguage("hi")} className={isHindi ? "selected" : ""} aria-pressed={isHindi}>हिंदी</button></div><button className="button button-yellow header-admission" onClick={openForm}>{t.admission}<ArrowRight size={15} /></button><button className="menu-toggle" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button></div></div></header>
+  const navigateToSection = (id: string) => {
+    setMenuOpen(false);
+    const target = document.getElementById(id);
+    if (target) {
+      target.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+    }
+  };
 
-    <section className="hero" id="home" ref={heroRef}><div className="hero-grain" /><div className="hero-inner page-shell"><div className="hero-copy"><motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="eyebrow eyebrow-light"><span className="eyebrow-dot" />{t.heroEyebrow}</motion.div><motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.75, delay: 0.1 }}>{isHindi ? t.heroTitle : <>Build Your Future With <span>RISHI CLASSES</span></>}</motion.h1><motion.p className="hero-description" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.7, delay: 0.34 }}>{t.heroDescription}</motion.p><motion.div className="hero-actions" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, delay: 0.48 }}><a className="button button-yellow" href="#courses">{t.explore}<ArrowRight size={17} /></a><button className="button button-outline-light" onClick={openForm}>{t.enroll}<span className="button-play">↗</span></button></motion.div><div className="hero-social-proof"><span className="proof-icon"><Heart size={16} fill="currentColor" /></span><span>{t.trusted}</span><span className="proof-stars"><Star /><Star /><Star /><Star /><Star /></span></div></div>
-      <div className="hero-art" aria-label={isHindi ? "किताबों का सजावटी चित्र" : "Decorative illustration of books and learning"}><div className="hero-blob" /><div className="hero-orbit orbit-one"><span>+</span><span>π</span><span>×</span></div><div className="hero-sparkle sparkle-one"><Sparkles size={22} /></div><div className="hero-sparkle sparkle-two"><Star size={15} /></div><div className="hero-sun" /><div className="hero-books"><div className="book book-bottom"><span /></div><div className="book book-middle"><span /></div><div className="book book-top"><span /></div><div className="book-page" /></div><div className="hero-pencil"><Pencil size={32} /></div><div className="hero-art-note"><span className="note-icon"><GraduationCap size={18} /></span><span><b>{isHindi ? "हर बच्चे में" : "A little brilliance"}</b><small>{isHindi ? "छिपी है प्रतिभा" : "in every learner"}</small></span></div></div></div><a href="#about" className="scroll-hint" aria-label={isHindi ? "नीचे स्क्रॉल करें" : "Scroll to learn more"}><span><ArrowDown size={16} /></span>{isHindi ? "आगे जानें" : "Scroll to explore"}</a><div className="hero-bottom-wave" /></section>
+  const handleEnquirySubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const mobile = String(data.get("mobile") ?? "").replace(/\D/g, "");
 
-    <section className="intro-strip"><div className="page-shell intro-inner"><span><GraduationCap />{isHindi ? "कक्षा 1 से 10 तक" : "Classes 1st to 10th"}</span><i /><span><Languages />{isHindi ? "दो माध्यम" : "Two mediums"}</span><i /><span><Microscope />{isHindi ? "विज्ञान एवं गणित" : "Science & Mathematics"}</span><i /><span><Check />{isHindi ? "हर शनिवार टेस्ट" : "Tests every Saturday"}</span></div></section>
+    if (mobile.length !== 10) {
+      setModalError("Please enter a valid 10-digit mobile number.");
+      return;
+    }
 
-    <section className="section about-section" id="about"><div className="page-shell about-grid"><Reveal className="about-visual"><div className="about-art"><div className="about-art-circle"><BookOpen size={112} strokeWidth={1.2} /></div><div className="about-sticker sticker-yellow"><Star size={17} fill="currentColor" />{isHindi ? "सीखें और बढ़ें" : "Learn & grow"}</div><div className="about-sticker sticker-white"><Quote size={17} />{isHindi ? "प्रश्न पूछें" : "Stay curious"}</div><div className="art-doodle doodle-plus">+</div><div className="art-doodle doodle-dot" /></div></Reveal><Reveal className="about-copy" delay={0.1}><p className="eyebrow"><span className="eyebrow-dot" />{t.aboutLabel}</p><h2>{t.aboutTitle}</h2><p className="section-description">{t.aboutBody}</p><ul className="check-list">{t.aboutPoints.map(point => <li key={point}><span><Check size={14} /></span>{point}</li>)}</ul><a href="#features" className="text-link">{isHindi ? "हमारी विशेषताएँ जानें" : "Discover what makes us different"}<ArrowRight size={17} /></a></Reveal></div></section>
+    setModalError("");
+    setModalSubmitting(true);
 
-    <section className="section courses-section ss" id="courses"><div className="page-shell"><Reveal className="section-heading"><p className="eyebrow"><span className="eyebrow-dot" />{t.coursesLabel}</p><h2>{t.coursesTitle}</h2><p className="section-description">{t.coursesBody}</p></Reveal><div className="course-grid">{courseContent.map((course, index) => { const Icon = course.icon; return <Reveal key={course.title[0]} delay={index * 0.07}><article className="course-card" style={{ "--card-tone": `var(--${course.tone})` } as React.CSSProperties}><div className="course-illustration"><Icon size={34} strokeWidth={1.7} /><span className="course-spark">✦</span></div><p className="course-range">{course.range[isHindi ? 1 : 0]}</p><h3>{course.title[isHindi ? 1 : 0]}</h3><p className="course-detail">{course.detail[isHindi ? 1 : 0]}</p><a className="course-link" href="#contact" onClick={openForm}>{t.learnMore}<ArrowRight size={15} /></a></article></Reveal>; })}</div></div></section>
+    const values: Record<string, string> = {
+      ...(Object.fromEntries(data.entries()) as Record<string, string>),
+      mobile,
+    };
 
-    <section className="section features-section" id="features"><div className="page-shell"><Reveal className="section-heading section-heading-light"><p className="eyebrow eyebrow-light"><span className="eyebrow-dot" />{t.featuresLabel}</p><h2>{t.featuresTitle}</h2><p className="section-description">{t.featureBody}</p></Reveal><div className="feature-grid">{t.features.map((feature, index) => { const Icon = featureIcons[index]; return <Reveal key={feature} delay={index * 0.06}><article className={`feature-card ${index < 2 ? "feature-highlight" : ""}`}><div className="feature-icon"><Icon size={22} /></div><div><h3>{feature}</h3><p>{t.featureDetails[index]}</p></div>{index < 2 && <span className="feature-tag">{index === 0 ? (isHindi ? "हमारी प्राथमिकता" : "Our priority") : (isHindi ? "हर शनिवार" : "Every Saturday")}</span>}</article></Reveal>; })}</div></div></section>
+    const fields: [string, string][] = [
+      ["Student", "student"],
+      ["Parent/Guardian", "parent"],
+      ["Mobile", "mobile"],
+      ["Class", "className"],
+      ["Medium", "medium"],
+      ["Interest", "subjects"],
+      ["Message", "message"],
+    ];
 
-    <section className="stats-section"><div className="page-shell stats-grid">{t.stats.map((label, index) => <Reveal key={label} delay={index * 0.08}><div className="stat-item"><span className="stat-number">{t.statValues[index]}</span><span className="stat-label">{label}</span></div></Reveal>)}</div></section>
+    const message = [
+      "New Admission Enquiry — RISHI CLASSES",
+      ...fields.map(([label, key]) => `${label}: ${values[key] || "—"}`),
+    ].join("\n");
 
-    <section className="section results-section" id="results"><div className="page-shell"><Reveal className="section-heading"><p className="eyebrow"><span className="eyebrow-dot" />{t.resultsLabel}</p><h2>{t.resultsTitle}</h2><p className="section-description">{t.resultsBody}</p></Reveal><div className="results-grid">{t.resultsCards.map((label, index) => <Reveal key={label} delay={index * 0.08}><article className="result-card"><div className={`result-art result-art-${index}`}><span className="result-art-icon">{index === 0 ? <Award /> : index === 1 ? <Star /> : <Quote />}</span><span className="result-placeholder-copy">{isHindi ? "आपकी कहानी यहाँ होगी" : "Your story goes here"}</span></div><div className="result-card-copy"><span className="placeholder-label"><Sparkles size={13} />{t.sample}</span><h3>{label}</h3></div></article></Reveal>)}</div></div></section>
+    const url = buildWhatsAppUrl(message);
+    window.open(url, "_blank", "noopener,noreferrer");
+    setModalSuccessUrl(url);
+    form.reset();
+    window.setTimeout(() => {
+      setModalSubmitting(false);
+    }, 350);
+  };
 
-    <section className="section gallery-section" id="gallery"><div className="page-shell"><Reveal className="section-heading gallery-heading"><div><p className="eyebrow"><span className="eyebrow-dot" />{t.galleryLabel}</p><h2>{t.galleryTitle}</h2></div><p className="section-description">{t.galleryBody}</p></Reveal><div className="gallery-grid">{t.galleryItems.map((item, index) => <Reveal key={item} delay={index * 0.045}><button className={`gallery-tile ${galleryTones[index]}`} onClick={() => setGalleryOpen(index)} aria-label={`${t.viewImage}: ${item}`}><span className="gallery-decor">{galleryIcons[index]}</span><span className="gallery-tile-label">{item}<span>{isHindi ? "चित्र बदलने के लिए क्लिक करें" : "Click to preview placeholder"}</span></span><span className="gallery-plus">+</span></button></Reveal>)}</div></div></section>
+  const handleFreeTrialSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const mobile = String(data.get("mobile") ?? "").replace(/\D/g, "");
 
-    <section className="trial-section"><div className="page-shell trial-inner"><div className="trial-spark trial-spark-a">✳</div><div className="trial-spark trial-spark-b">✦</div><div className="trial-copy"><span className="trial-eyebrow"><Sparkles size={16} />{t.trialEyebrow}</span><h2>{t.trialTitle}</h2><p>{t.trialBody}</p></div><button className="button button-navy" onClick={openForm}>{t.enroll}<ArrowRight size={17} /></button></div></section>
+    if (mobile.length !== 10) {
+      setTrialError("Please enter a valid 10-digit parent mobile number.");
+      return;
+    }
 
-    <section className="section contact-section" id="contact"><div className="page-shell contact-grid"><Reveal className="contact-copy"><p className="eyebrow"><span className="eyebrow-dot" />{t.contactLabel}</p><h2>{t.contactTitle}</h2><p className="section-description">{t.contactBody}</p><div className="contact-details"><a href={`tel:+91${phoneNumber}`}><span><Phone size={19} /></span><div><small>{t.phone}</small><strong>+91 {phoneNumber}</strong></div></a><div className="contact-address"><span><MapPin size={19} /></span><div><small>{isHindi ? "हमारा पता" : "Find us at"}</small><strong>{t.address}</strong></div></div></div><div className="contact-buttons"><a className="button button-navy" href={`tel:+91${phoneNumber}`}><Phone size={16} />{t.phone}</a><a className="button button-whatsapp" href={`https://wa.me/91${phoneNumber}`} target="_blank" rel="noreferrer"><MessageCircle size={17} />{t.whatsapp}</a></div></Reveal><Reveal className="map-placeholder" delay={0.12}><div className="map-paper"><div className="map-road road-one" /><div className="map-road road-two" /><div className="map-road road-three" /><div className="map-block block-one" /><div className="map-block block-two" /><div className="map-block block-three" /><div className="map-pin"><MapPin size={22} fill="currentColor" /></div><div className="map-card"><span className="map-card-icon"><MapPin size={17} /></span><div><strong>RISHI CLASSES</strong><small>{t.address}</small></div></div><span className="map-caption">{t.mapPlaceholder}</span></div></Reveal></div></section>
+    setTrialError("");
+    setTrialSubmitting(true);
 
-    <footer className="site-footer"><div className="page-shell"><div className="footer-main"><div className="footer-brand"><a href="#home" className="brand-link"><Brand /></a><p>{t.footerTag}</p><span>{t.made}</span></div><div className="footer-links"><h3>{t.quickLinks}</h3><div>{t.nav.slice(0, 6).map((label, index) => <a key={label} href={sectionLink(index)}>{label}</a>)}</div></div><div className="footer-contact"><h3>{t.contactUs}</h3><a href={`tel:+91${phoneNumber}`}>+91 {phoneNumber}</a><span>{t.address}</span><a className="footer-wa" href={`https://wa.me/91${phoneNumber}`} target="_blank" rel="noreferrer"><MessageCircle size={15} />WhatsApp</a></div><div className="footer-language"><h3><Languages size={16} />{isHindi ? "भाषा" : "Language"}</h3><div className="language-switch footer-switch"><button onClick={() => setLanguage("en")} className={!isHindi ? "selected" : ""}>EN</button><span /><button onClick={() => setLanguage("hi")} className={isHindi ? "selected" : ""}>हिंदी</button></div></div></div><div className="footer-bottom"><span>© 2026 RISHI CLASSES</span><span>{t.footerTag}</span></div></div></footer>
+    const values = Object.fromEntries(data.entries()) as Record<string, string>;
+    const message = [
+      "7 Days FREE Trial Class Registration — RISHI CLASSES",
+      `Student: ${values.student || "—"}`,
+      `Parent Mobile: ${mobile}`,
+      `Class: ${values.className ? `Class ${values.className}` : "—"}`,
+      `Preferred Medium: ${values.medium || "—"}`,
+    ].join("\n");
 
-    <AnimatePresence>{formOpen && <motion.div className="modal-backdrop" role="presentation" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={event => { if (event.target === event.currentTarget) setFormOpen(false); }}><motion.section className="enquiry-modal" role="dialog" aria-modal="true" aria-labelledby="form-title" initial={{ opacity: 0, y: 20, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 10, scale: 0.98 }} transition={{ duration: 0.25 }}><button className="modal-close" aria-label={t.close} onClick={() => setFormOpen(false)}><X size={20} /></button><div className="modal-heading"><span className="modal-icon"><MessageCircle size={21} /></span><p className="eyebrow">RISHI CLASSES</p><h2 id="form-title">{t.formTitle}</h2><p>{t.formBody}</p></div><form onSubmit={onEnquiry} className="enquiry-form"><label>{t.studentName}<input required name="student" autoComplete="name" /></label><label>{t.parentName}<input required name="parent" autoComplete="off" /></label><div className="form-row"><label>{t.mobile}<input required name="mobile" type="tel" inputMode="numeric" pattern="[0-9+ ()-]{10,16}" maxLength={16} placeholder="98765 43210" /></label><label>{t.classLabel}<select required name="className" defaultValue=""><option value="" disabled>{t.select}</option>{Array.from({ length: 10 }, (_, index) => <option key={index + 1} value={`${index + 1}`}>{isHindi ? `कक्षा ${index + 1}` : `Class ${index + 1}`}</option>)}</select></label></div><label>{t.medium}<select required name="medium" defaultValue=""><option value="" disabled>{t.select}</option><option value={t.hindi}>{t.hindi}</option><option value={t.english}>{t.english}</option></select></label><label>{t.subjects}<select name="subjects" defaultValue={t.subjectOptions[2]}>{t.subjectOptions.map(option => <option key={option}>{option}</option>)}</select></label><label>{t.message}<textarea name="message" rows={3} /></label>{formError && <p className="form-error" role="alert">{formError}</p>}<button type="submit" className="button button-whatsapp form-submit"><MessageCircle size={17} />{t.send}<ArrowRight size={16} /></button><p className="form-note">{t.whatsappNote}</p></form></motion.section></motion.div>}</AnimatePresence>
+    const url = buildWhatsAppUrl(message);
+    window.open(url, "_blank", "noopener,noreferrer");
+    setTrialSuccessUrl(url);
+    form.reset();
+    window.setTimeout(() => {
+      setTrialSubmitting(false);
+    }, 350);
+  };
 
-    <AnimatePresence>{galleryOpen !== null && <motion.div className="lightbox-backdrop" role="presentation" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setGalleryOpen(null)}><motion.div className={`lightbox-content ${galleryTones[galleryOpen]}`} role="dialog" aria-modal="true" aria-label={t.lightboxClose} initial={{ scale: 0.94 }} animate={{ scale: 1 }} exit={{ scale: 0.96 }} onClick={event => event.stopPropagation()}><button className="modal-close" aria-label={t.lightboxClose} onClick={() => setGalleryOpen(null)}><X size={20} /></button><span className="lightbox-illustration">{galleryIcons[galleryOpen]}</span><h2>{t.galleryItems[galleryOpen]}</h2><p>{t.sample}</p></motion.div></motion.div>}</AnimatePresence>
-  </main>;
+  const handleFeedbackSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const parent = String(data.get("parent") ?? "").trim();
+    const studentClass = String(data.get("className") ?? "").trim();
+    const feedback = String(data.get("feedback") ?? "").trim();
+
+    setFeedbackSubmitting(true);
+    const message = [
+      "Parent Feedback — RISHI CLASSES",
+      `Parent Name: ${parent || "—"}`,
+      `Student Class: ${studentClass || "—"}`,
+      `Feedback: ${feedback || "—"}`,
+    ].join("\n");
+
+    const url = buildWhatsAppUrl(message);
+    window.open(url, "_blank", "noopener,noreferrer");
+    setFeedbackSuccessUrl(url);
+    form.reset();
+    window.setTimeout(() => {
+      setFeedbackSubmitting(false);
+    }, 350);
+  };
+
+  const modalSubjectOptions = [
+    "All subjects",
+    "Mathematics",
+    "Science",
+    "Primary Classes (1st–5th)",
+    "Middle Classes (6th–8th)",
+    "Secondary Classes (9th–10th)",
+    "Mathematics Special",
+    "Science Special",
+    "JEE Preparation",
+    "NEET Preparation",
+    "Other Competitive Exams",
+  ];
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <div className="site">
+        <header className={`site-header ${scrolled ? "header-scrolled" : ""}`}>
+          <div className="header-inner">
+            <a
+              className="brand-link"
+              href="#home"
+              aria-label="RISHI CLASSES home"
+              onClick={(event) => {
+                event.preventDefault();
+                navigateToSection("home");
+              }}
+            >
+              <span className="brand-mark">
+                <Image
+                  className="brand-logo-horizontal"
+                  src="/rishi-logo-horizontal.jpg"
+                  alt="RISHI CLASSES"
+                  width={1344}
+                  height={768}
+                  preload
+                />
+              </span>
+            </a>
+
+            <nav className="main-nav" aria-label="Main navigation">
+              {navItems.map((item) => (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  className={activeSection === item.id ? "nav-active" : ""}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    navigateToSection(item.id);
+                  }}
+                >
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+
+            <div className="header-actions">
+              <button
+                type="button"
+                className="button button-yellow header-admission"
+                onClick={() => openEnquiryModal()}
+              >
+                <span>7-Day Free Trial</span>
+                <ArrowRight size={15} />
+              </button>
+              <button
+                type="button"
+                className="menu-toggle"
+                aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+                aria-expanded={menuOpen}
+                aria-controls="mobile-navigation-drawer"
+                onClick={() => setMenuOpen((prev) => !prev)}
+              >
+                {menuOpen ? <X size={22} /> : <Menu size={22} />}
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <AnimatePresence>
+          {menuOpen && (
+            <motion.div
+              className="mobile-nav-backdrop"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={() => setMenuOpen(false)}
+            >
+              <motion.nav
+                id="mobile-navigation-drawer"
+                className="mobile-nav-drawer"
+                aria-label="Mobile navigation"
+                initial={{ opacity: 0, y: -14 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                onClick={(event) => event.stopPropagation()}
+              >
+                <div className="mobile-nav-links">
+                  {navItems.map((item) => (
+                    <a
+                      key={item.id}
+                      href={`#${item.id}`}
+                      className={activeSection === item.id ? "nav-active" : ""}
+                      onClick={(event) => {
+                        event.preventDefault();
+                        navigateToSection(item.id);
+                      }}
+                    >
+                      <span>{item.label}</span>
+                      <ArrowRight size={15} />
+                    </a>
+                  ))}
+                </div>
+                <div className="mobile-nav-footer">
+                  <button
+                    type="button"
+                    className="button button-yellow mobile-nav-cta"
+                    onClick={() => navigateToSection("free-classes")}
+                  >
+                    <Sparkles size={16} />
+                    7 Days FREE Trial Classes – Join Now!
+                  </button>
+                  <div className="mobile-nav-quick">
+                    <a className="button button-navy" href={`tel:+91${PHONE_NUMBER}`}>
+                      <Phone size={15} />
+                      Call Now
+                    </a>
+                    <a
+                      className="button button-whatsapp"
+                      href={buildWhatsAppUrl(
+                        "Hello, I would like to enquire about admissions at RISHI CLASSES."
+                      )}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <MessageCircle size={15} />
+                      WhatsApp
+                    </a>
+                  </div>
+                </div>
+              </motion.nav>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <main>
+          <section className="hero" id="home" ref={heroRef}>
+            <div className="hero-grain" aria-hidden="true" />
+            <div className="hero-inner page-shell">
+              <div className="hero-copy">
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5 }}
+                  className="eyebrow eyebrow-light"
+                >
+                  <span className="eyebrow-dot" />
+                  Admissions Open · Amaliya, Dabhel
+                </motion.div>
+
+                <motion.a
+                  className="trial-hero-badge"
+                  href="#free-classes"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    navigateToSection("free-classes");
+                  }}
+                  initial={{ opacity: 0, scale: 0.95, y: 8 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.12 }}
+                >
+                  <span className="trial-badge-icon" aria-hidden="true">
+                    <Sparkles size={15} />
+                  </span>
+                  <span className="trial-badge-copy">
+                    <strong>7 Days FREE Trial Classes</strong>
+                    <span className="trial-badge-sep">–</span>
+                    <span className="trial-badge-cta">Join Now!</span>
+                  </span>
+                  <ArrowRight size={16} className="trial-badge-arrow" />
+                </motion.a>
+
+                <motion.h1
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.65, delay: 0.18 }}
+                >
+                  Build Your Future With <span>RISHI CLASSES</span>
+                </motion.h1>
+
+                <motion.p
+                  className="hero-description"
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: 0.28 }}
+                >
+                  Quality English &amp; Hindi medium education for Classes 1st to 10th, with
+                  concept-based teaching, weekly tests, and a special focus on Science and
+                  Mathematics.
+                </motion.p>
+
+                <motion.div
+                  className="hero-actions"
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.55, delay: 0.38 }}
+                >
+                  <button
+                    type="button"
+                    className="button button-yellow"
+                    onClick={() => openEnquiryModal()}
+                  >
+                    Enroll Now
+                    <ArrowRight size={17} />
+                  </button>
+                  <a
+                    className="button button-outline-light"
+                    href="#courses"
+                    onClick={(event) => {
+                      event.preventDefault();
+                      navigateToSection("courses");
+                    }}
+                  >
+                    Explore Courses
+                    <span className="button-play" aria-hidden="true">
+                      <ArrowUpRight size={14} />
+                    </span>
+                  </a>
+                </motion.div>
+
+                <motion.div
+                  className="hero-social-proof"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.6, delay: 0.48 }}
+                >
+                  <span className="proof-icon" aria-hidden="true">
+                    <Heart size={15} fill="currentColor" />
+                  </span>
+                  <span>Learning that feels personal · Trusted by local families</span>
+                  <span className="proof-stars" role="img" aria-label="Rated 5 out of 5">
+                    <Star aria-hidden="true" />
+                    <Star aria-hidden="true" />
+                    <Star aria-hidden="true" />
+                    <Star aria-hidden="true" />
+                    <Star aria-hidden="true" />
+                  </span>
+                </motion.div>
+              </div>
+
+              <motion.div
+                className="hero-art"
+                initial={{ opacity: 0, scale: 0.94 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <div className="hero-orbit" aria-hidden="true" />
+                <div className="hero-sparkle sparkle-one" aria-hidden="true">
+                  <Sparkles size={20} />
+                </div>
+                <div className="hero-sparkle sparkle-two" aria-hidden="true">
+                  <Star size={14} fill="currentColor" />
+                </div>
+
+                <div className="hero-emblem-card">
+                  <Image
+                    src="/rishi-logo-mark.jpg"
+                    alt="RISHI CLASSES emblem combining Pi and R inside orbital rings"
+                    width={360}
+                    height={360}
+                    preload
+                    className="hero-emblem-img"
+                  />
+                </div>
+
+                <div className="hero-floating-chip chip-top">
+                  <span className="chip-icon">
+                    <GraduationCap size={16} />
+                  </span>
+                  <div>
+                    <strong>Classes 1st–10th</strong>
+                    <small>English &amp; Hindi Medium</small>
+                  </div>
+                </div>
+
+                <div className="hero-floating-chip chip-bottom-left">
+                  <span className="chip-icon">
+                    <Atom size={16} />
+                  </span>
+                  <div>
+                    <strong>Maths &amp; Science</strong>
+                    <small>Strong Foundation Focus</small>
+                  </div>
+                </div>
+
+                <div className="hero-floating-chip chip-bottom-right">
+                  <span className="chip-icon">
+                    <CheckCircle2 size={16} />
+                  </span>
+                  <div>
+                    <strong>Every Saturday</strong>
+                    <small>Weekly Progress Tests</small>
+                  </div>
+                </div>
+              </motion.div>
+            </div>
+
+            <a
+              href="#about"
+              className="scroll-hint"
+              aria-label="Scroll down to learn more"
+              onClick={(event) => {
+                event.preventDefault();
+                navigateToSection("about");
+              }}
+            >
+              <span aria-hidden="true">
+                <ArrowDown size={15} />
+              </span>
+              Scroll to explore
+            </a>
+            <div className="hero-bottom-wave" aria-hidden="true" />
+          </section>
+
+          <section className="intro-strip" aria-label="Institute highlights">
+            <div className="page-shell intro-inner">
+              <span>
+                <GraduationCap aria-hidden="true" />
+                Classes 1st to 10th
+              </span>
+              <i aria-hidden="true" />
+              <span>
+                <Languages aria-hidden="true" />
+                English &amp; Hindi Medium
+              </span>
+              <i aria-hidden="true" />
+              <span>
+                <Microscope aria-hidden="true" />
+                Science &amp; Mathematics
+              </span>
+              <i aria-hidden="true" />
+              <span>
+                <Check aria-hidden="true" />
+                Weekly Saturday Tests
+              </span>
+            </div>
+          </section>
+
+          <section className="section about-section" id="about">
+            <div className="page-shell about-grid">
+              <Reveal className="about-visual">
+                <div className="about-art">
+                  <div className="about-art-circle">
+                    <BookOpen size={104} strokeWidth={1.3} aria-hidden="true" />
+                  </div>
+                  <div className="about-sticker sticker-yellow">
+                    <Star size={16} fill="currentColor" aria-hidden="true" />
+                    Learn &amp; Grow
+                  </div>
+                  <div className="about-sticker sticker-white">
+                    <Quote size={16} aria-hidden="true" />
+                    Stay Curious
+                  </div>
+                  <div className="art-doodle doodle-plus" aria-hidden="true">
+                    +
+                  </div>
+                  <div className="art-doodle doodle-dot" aria-hidden="true" />
+                </div>
+              </Reveal>
+
+              <Reveal className="about-copy" delay={0.08}>
+                <p className="eyebrow">
+                  <span className="eyebrow-dot" />
+                  About Us
+                </p>
+                <h2>Good learning starts with the right foundation.</h2>
+                <p className="section-description">
+                  At RISHI CLASSES, we make learning clear, encouraging, and meaningful. Every
+                  student deserves the time and guidance to ask questions freely, understand core
+                  concepts, and grow with genuine confidence.
+                </p>
+                <ul className="check-list">
+                  {[
+                    "Structured batches for Classes 1st–10th",
+                    "Both English & Hindi Medium support",
+                    "Concept-based teaching rather than rote learning",
+                    "Individual attention to every student's progress",
+                    "Strong foundation building in Mathematics & Science",
+                  ].map((point) => (
+                    <li key={point}>
+                      <span aria-hidden="true">
+                        <Check size={14} />
+                      </span>
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href="#features"
+                  className="text-link"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    navigateToSection("features");
+                  }}
+                >
+                  Discover what makes us different
+                  <ArrowRight size={17} />
+                </a>
+              </Reveal>
+            </div>
+          </section>
+
+          <section className="section courses-section" id="courses">
+            <div className="page-shell">
+              <Reveal className="section-heading">
+                <p className="eyebrow">
+                  <span className="eyebrow-dot" />
+                  Learning Pathways
+                </p>
+                <h2>The right support for every step.</h2>
+                <p className="section-description">
+                  Focused classroom teaching that meets students at their level and helps them move
+                  forward with confidence.
+                </p>
+              </Reveal>
+
+              <div className="course-grid">
+                {courseContent.map((course, index) => {
+                  const Icon = course.icon;
+                  const interestLabel =
+                    course.title === "Primary Classes"
+                      ? "Primary Classes (1st–5th)"
+                      : course.title === "Middle Classes"
+                      ? "Middle Classes (6th–8th)"
+                      : course.title === "Secondary Classes"
+                      ? "Secondary Classes (9th–10th)"
+                      : course.title;
+
+                  return (
+                    <Reveal key={course.title} delay={index * 0.06} className="course-grid-item">
+                      <article
+                        className="course-card"
+                        style={{ "--card-tone": `var(--${course.tone})` } as React.CSSProperties}
+                      >
+                        <div className="course-illustration">
+                          <Icon size={32} strokeWidth={1.7} aria-hidden="true" />
+                          <span className="course-spark" aria-hidden="true">
+                            ✦
+                          </span>
+                        </div>
+                        <p className="course-range">{course.range}</p>
+                        <h3>{course.title}</h3>
+                        <p className="course-detail">{course.detail}</p>
+                        <button
+                          type="button"
+                          className="course-link"
+                          onClick={() =>
+                            openEnquiryModal(
+                              interestLabel,
+                              `I would like to know more about ${course.title} (${course.range}).`
+                            )
+                          }
+                        >
+                          Learn more
+                          <ArrowRight size={15} />
+                        </button>
+                      </article>
+                    </Reveal>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
+
+          <section className="section features-section" id="features">
+            <div className="page-shell">
+              <Reveal className="section-heading section-heading-light">
+                <p className="eyebrow eyebrow-light">
+                  <span className="eyebrow-dot" />
+                  The RISHI Difference
+                </p>
+                <h2>Small things that make a big difference.</h2>
+                <p className="section-description">
+                  A caring, consistent approach helps students feel confident inside and outside the
+                  classroom.
+                </p>
+              </Reveal>
+
+              <div className="feature-grid">
+                {featuresList.map((feature, index) => {
+                  const Icon = feature.icon;
+                  return (
+                    <Reveal key={feature.title} delay={index * 0.05}>
+                      <article
+                        className={`feature-card ${feature.tag ? "feature-highlight" : ""}`}
+                      >
+                        <div className="feature-icon" aria-hidden="true">
+                          <Icon size={22} />
+                        </div>
+                        <div className="feature-body">
+                          <div className="feature-title-row">
+                            <h3>{feature.title}</h3>
+                            {feature.tag && <span className="feature-tag">{feature.tag}</span>}
+                          </div>
+                          <p>{feature.detail}</p>
+                        </div>
+                      </article>
+                    </Reveal>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
+
+          <section className="stats-section" aria-label="Key academic highlights">
+            <div className="page-shell stats-grid">
+              {statsList.map((stat, index) => (
+                <Reveal key={stat.label} delay={index * 0.06}>
+                  <div className="stat-item">
+                    <span className="stat-number">{stat.value}</span>
+                    <span className="stat-label">{stat.label}</span>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </section>
+
+          <section className="section results-section" id="results">
+            <div className="page-shell">
+              <Reveal className="section-heading">
+                <p className="eyebrow">
+                  <span className="eyebrow-dot" />
+                  Progress Worth Celebrating
+                </p>
+                <h2>Every student&apos;s growth matters.</h2>
+                <p className="section-description">
+                  Success looks different for every learner. Verified student achievements and
+                  examination milestones will be celebrated here as results are published.
+                </p>
+              </Reveal>
+
+              <div className="results-grid">
+                {resultsCards.map((card, index) => {
+                  const Icon = card.icon;
+                  return (
+                    <Reveal key={card.title} delay={index * 0.07}>
+                      <article className="result-card">
+                        <div className={`result-art result-art-${card.tone}`}>
+                          <span className="result-art-icon" aria-hidden="true">
+                            <Icon />
+                          </span>
+                          <span className="result-placeholder-copy">
+                            Verified milestones updating soon
+                          </span>
+                        </div>
+                        <div className="result-card-copy">
+                          <span className="placeholder-label">
+                            <Sparkles size={13} aria-hidden="true" />
+                            Upcoming Showcase
+                          </span>
+                          <h3>{card.title}</h3>
+                        </div>
+                      </article>
+                    </Reveal>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
+
+          <section className="section feedback-section" id="testimonials">
+            <div className="page-shell">
+              <Reveal className="section-heading">
+                <p className="eyebrow">
+                  <span className="eyebrow-dot" />
+                  Parent Testimonials
+                </p>
+                <h2>Parent Feedback</h2>
+                <p className="section-description">
+                  Read what parents share in their own words about our concept clarity, personal
+                  attention, and regular weekly progress updates.
+                </p>
+              </Reveal>
+
+              <div className="testimonial-grid">
+                {testimonials.map((item, index) => (
+                  <Reveal key={item.parent} delay={index * 0.07}>
+                    <article className="testimonial-card">
+                      <div className="testimonial-top">
+                        <div className="testimonial-stars" role="img" aria-label="5 out of 5 stars">
+                          <Star aria-hidden="true" />
+                          <Star aria-hidden="true" />
+                          <Star aria-hidden="true" />
+                          <Star aria-hidden="true" />
+                          <Star aria-hidden="true" />
+                        </div>
+                        <span className="testimonial-badge">Verified Parent</span>
+                      </div>
+                      <Quote className="testimonial-quote" aria-hidden="true" />
+                      <blockquote className="hindi-content">{item.feedback}</blockquote>
+                      <div className="testimonial-person">
+                        <span className="testimonial-avatar" aria-hidden="true">
+                          <UserRound size={20} />
+                        </span>
+                        <div>
+                          <strong className="hindi-content">{item.parent}</strong>
+                          <small>
+                            {item.studentClass} · {item.medium}
+                          </small>
+                        </div>
+                      </div>
+                    </article>
+                  </Reveal>
+                ))}
+              </div>
+
+              <Reveal className="feedback-form-wrap" delay={0.1}>
+                <div className="feedback-form-intro">
+                  <p className="eyebrow eyebrow-light">
+                    <span className="eyebrow-dot" />
+                    Share Your Experience
+                  </p>
+                  <h3>Submit Parent Feedback</h3>
+                  <p>
+                    Are you a parent at RISHI CLASSES? Share your experience directly with us via
+                    WhatsApp.
+                  </p>
+                </div>
+
+                <form className="feedback-form" onSubmit={handleFeedbackSubmit}>
+                  <label>
+                    Parent Name
+                    <input name="parent" required placeholder="Enter parent name" />
+                  </label>
+                  <label>
+                    Student Class
+                    <input name="className" placeholder="e.g. Class 8 (English Medium)" />
+                  </label>
+                  <label className="feedback-textarea-label">
+                    Your Feedback
+                    <textarea
+                      name="feedback"
+                      required
+                      rows={3}
+                      placeholder="Write your feedback about teaching, tests, or student progress..."
+                    />
+                  </label>
+                  <div className="feedback-form-actions">
+                    <button
+                      className="button button-whatsapp"
+                      type="submit"
+                      disabled={feedbackSubmitting}
+                    >
+                      {feedbackSubmitting ? (
+                        <Loader2 size={16} className="spin" />
+                      ) : (
+                        <MessageCircle size={16} />
+                      )}
+                      {feedbackSubmitting ? "Opening WhatsApp..." : "Send Feedback on WhatsApp"}
+                    </button>
+                    {feedbackSuccessUrl && (
+                      <p className="form-success form-success-light" role="status">
+                        <CheckCircle2 size={15} />
+                        WhatsApp is ready.{" "}
+                        <a href={feedbackSuccessUrl} target="_blank" rel="noreferrer">
+                          Click here if it didn&apos;t open
+                        </a>
+                      </p>
+                    )}
+                  </div>
+                </form>
+              </Reveal>
+            </div>
+          </section>
+
+          <section className="trial-section free-trial-section" id="free-classes">
+            <div className="page-shell free-trial-grid">
+              <Reveal className="free-trial-copy">
+                <span className="trial-eyebrow">
+                  <Sparkles size={16} />
+                  Special Welcome Offer
+                </span>
+                <h2>Build a Better Learning Journey</h2>
+                <div className="free-trial-highlight">
+                  7 Days FREE Trial Classes – Join Now!
+                </div>
+                <p>
+                  Let your child experience our classroom environment, teaching clarity, and personal
+                  guidance for a full week before making an admission decision.
+                </p>
+                <div className="free-trial-points">
+                  <span>
+                    <Check size={15} />
+                    Classes 1st–10th
+                  </span>
+                  <span>
+                    <Check size={15} />
+                    English &amp; Hindi Medium
+                  </span>
+                  <span>
+                    <Check size={15} />
+                    Direct WhatsApp Registration
+                  </span>
+                </div>
+              </Reveal>
+
+              <Reveal className="free-trial-form-card" delay={0.08}>
+                <div className="trial-form-header">
+                  <h3>Book Your 7-Day Free Trial</h3>
+                  <p>Fill in quick details to confirm your slot on WhatsApp.</p>
+                </div>
+
+                <form onSubmit={handleFreeTrialSubmit}>
+                  <label>
+                    Student Name
+                    <input
+                      name="student"
+                      required
+                      placeholder="Enter student full name"
+                      autoComplete="name"
+                    />
+                  </label>
+                  <label>
+                    Parent Mobile Number
+                    <input
+                      name="mobile"
+                      required
+                      type="tel"
+                      inputMode="tel"
+                      maxLength={16}
+                      placeholder="10-digit mobile number"
+                    />
+                  </label>
+                  <div className="form-row">
+                    <label>
+                      Select Class
+                      <select name="className" required defaultValue="">
+                        <option value="" disabled>
+                          Choose class
+                        </option>
+                        {Array.from({ length: 10 }, (_, i) => (
+                          <option key={i + 1} value={`${i + 1}`}>
+                            {`Class ${i + 1}`}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <label>
+                      Preferred Medium
+                      <select name="medium" required defaultValue="">
+                        <option value="" disabled>
+                          Choose medium
+                        </option>
+                        <option value="English Medium">English Medium</option>
+                        <option value="Hindi Medium">Hindi Medium</option>
+                      </select>
+                    </label>
+                  </div>
+
+                  {trialError && (
+                    <p className="form-error" role="alert">
+                      {trialError}
+                    </p>
+                  )}
+
+                  <button
+                    type="submit"
+                    className="button button-navy trial-submit-btn"
+                    disabled={trialSubmitting}
+                  >
+                    {trialSubmitting ? (
+                      <Loader2 size={16} className="spin" />
+                    ) : (
+                      <MessageCircle size={16} />
+                    )}
+                    {trialSubmitting ? "Preparing WhatsApp..." : "Register for Free Trial"}
+                    {!trialSubmitting && <ArrowRight size={15} />}
+                  </button>
+
+                  {trialSuccessUrl && (
+                    <p className="form-success" role="status">
+                      <CheckCircle2 size={15} />
+                      Trial details prepared!{" "}
+                      <a href={trialSuccessUrl} target="_blank" rel="noreferrer">
+                        Open WhatsApp now
+                      </a>
+                    </p>
+                  )}
+                </form>
+              </Reveal>
+            </div>
+          </section>
+
+          <section className="section competitive-section" id="competitive-exams">
+            <div className="page-shell">
+              <Reveal className="section-heading">
+                <p className="eyebrow">
+                  <span className="eyebrow-dot" />
+                  Higher Education
+                </p>
+                <h2>Competitive Exam Preparation</h2>
+                <p className="section-description">
+                  Future entrance pathways below are clearly marked while batch timings and
+                  availability are finalized by the institute.
+                </p>
+              </Reveal>
+
+              <div className="competitive-grid">
+                {competitiveExams.map((exam, index) => {
+                  const Icon = exam.icon;
+                  return (
+                    <Reveal key={exam.title} delay={index * 0.06}>
+                      <article className="competitive-card">
+                        <span className="competitive-status">Confirmation pending</span>
+                        <div className="competitive-icon" aria-hidden="true">
+                          <Icon size={24} />
+                        </div>
+                        <h3>{exam.title}</h3>
+                        <p>{exam.detail}</p>
+                        <small>{exam.eligibility}</small>
+                        <button
+                          type="button"
+                          className="course-link"
+                          onClick={() =>
+                            openEnquiryModal(
+                              exam.title,
+                              `Please share upcoming batch & eligibility updates for ${exam.title}.`
+                            )
+                          }
+                        >
+                          Enquire for details
+                          <ArrowRight size={15} />
+                        </button>
+                      </article>
+                    </Reveal>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
+
+          <section className="section personalized-section" id="personalized-courses">
+            <div className="page-shell">
+              <Reveal className="section-heading">
+                <p className="eyebrow">
+                  <span className="eyebrow-dot" />
+                  Personalized Courses
+                </p>
+                <h2>Special Courses for New Skills</h2>
+                <p className="section-description">
+                  Practical skill-building programs alongside regular school academics to help
+                  students speak better, compute faster, and master essential computer tools.
+                </p>
+              </Reveal>
+
+              <div className="personalized-grid">
+                {personalizedCourses.map((course, index) => (
+                  <Reveal key={course.slug} delay={index * 0.07}>
+                    <article className="personalized-card">
+                      <div className={`personalized-icon personalized-icon-${index}`}>
+                        {index === 0 ? (
+                          <MessageCircle size={24} />
+                        ) : index === 1 ? (
+                          <Monitor size={24} />
+                        ) : (
+                          <Calculator size={24} />
+                        )}
+                      </div>
+                      <h3>{course.title}</h3>
+                      <p>{course.tagline}</p>
+                      <ul>
+                        {course.highlights.map((point) => (
+                          <li key={point}>
+                            <Check aria-hidden="true" />
+                            <span>{point}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <Link className="course-link" href={`/courses/${course.slug}`}>
+                        View course details
+                        <ArrowRight size={15} />
+                      </Link>
+                    </article>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <section className="section gallery-section" id="gallery">
+            <div className="page-shell">
+              <Reveal className="section-heading gallery-heading">
+                <div>
+                  <p className="eyebrow">
+                    <span className="eyebrow-dot" />
+                    A Glimpse Inside
+                  </p>
+                  <h2>Learning, together.</h2>
+                </div>
+                <p className="section-description">
+                  A look at the moments, student activities, and classroom atmosphere that make
+                  learning enjoyable.
+                </p>
+              </Reveal>
+
+              <div className="gallery-grid">
+                {galleryItems.map((item, index) => {
+                  const Icon = item.icon;
+                  return (
+                    <Reveal key={item.label} delay={index * 0.04}>
+                      <button
+                        type="button"
+                        className={`gallery-tile ${item.tone}`}
+                        onClick={() =>
+                          setGalleryOpen({
+                            title: item.label,
+                            subtitle:
+                              "Verified classroom photos are being curated and will be uploaded soon. Visit our center or book a free trial class to experience it in person.",
+                            tone: item.tone,
+                            icon: Icon,
+                          })
+                        }
+                      >
+                        <span className="gallery-decor" aria-hidden="true">
+                          <Icon />
+                        </span>
+                        <span className="gallery-tile-label">
+                          {item.label}
+                          <span>Preview updating soon</span>
+                        </span>
+                        <span className="gallery-plus" aria-hidden="true">
+                          +
+                        </span>
+                      </button>
+                    </Reveal>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
+
+          <section className="section media-section" id="multimedia">
+            <div className="page-shell">
+              <Reveal className="section-heading media-heading">
+                <div>
+                  <p className="eyebrow">
+                    <span className="eyebrow-dot" />
+                    Life at RISHI
+                  </p>
+                  <h2>Class Photos &amp; Learning Videos</h2>
+                </div>
+                <p className="section-description">
+                  Verified classroom photography and concept demo videos will be showcased here as
+                  new media is published.
+                </p>
+              </Reveal>
+
+              <div className="media-bento-grid">
+                {mediaItems.map((item, index) => {
+                  const Icon = item.icon;
+                  const isVideo = item.type === "video";
+                  return (
+                    <Reveal
+                      key={item.title}
+                      delay={index * 0.05}
+                      className={`media-bento-item media-bento-${index}`}
+                    >
+                      <button
+                        type="button"
+                        className={`media-tile media-tile-${index}`}
+                        onClick={() =>
+                          setGalleryOpen({
+                            title: item.title,
+                            subtitle: isVideo
+                              ? "Classroom demo videos will be added soon. Join our 7-day free trial to attend a live session!"
+                              : "Verified classroom photos will appear here soon. Contact us on WhatsApp to visit the institute.",
+                            tone: isVideo ? "gallery-blue" : "gallery-gold",
+                            isVideo,
+                            icon: Icon,
+                          })
+                        }
+                      >
+                        <span className="media-placeholder-icon" aria-hidden="true">
+                          <Icon />
+                        </span>
+                        <strong>{item.title}</strong>
+                        <small>{item.subtitle}</small>
+                        {isVideo && (
+                          <span className="media-play" aria-hidden="true">
+                            <Play fill="currentColor" size={22} />
+                          </span>
+                        )}
+                      </button>
+                    </Reveal>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
+
+          <section className="section achievers-section" id="achievers">
+            <div className="page-shell">
+              <Reveal className="section-heading section-heading-light">
+                <p className="eyebrow eyebrow-light">
+                  <span className="eyebrow-dot" />
+                  Our Achievers
+                </p>
+                <h2>Celebrating Student Progress</h2>
+                <p className="section-description">
+                  This showcase is prepared for verified student names, marks, and certificates as
+                  school and board results are announced.
+                </p>
+              </Reveal>
+
+              <div className="achiever-grid">
+                {achievementPlaceholders.map((student, index) => (
+                  <Reveal key={student.rank} delay={index * 0.07}>
+                    <article className="achiever-card">
+                      <div className="rank-ribbon">
+                        <Trophy aria-hidden="true" />
+                        Milestone {student.rank}
+                      </div>
+                      <div className="achiever-avatar" aria-hidden="true">
+                        <UserRound />
+                        <span className="celebration-stars">✦ · ✦</span>
+                      </div>
+                      <h3>{student.name}</h3>
+                      <p>{student.detail}</p>
+                      <div className="achievement-result">
+                        <Medal aria-hidden="true" />
+                        <span>{student.result}</span>
+                      </div>
+                    </article>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <section className="trial-section trial-banner-section">
+            <div className="page-shell trial-inner">
+              <div className="trial-spark trial-spark-a" aria-hidden="true">
+                ✳
+              </div>
+              <div className="trial-spark trial-spark-b" aria-hidden="true">
+                ✦
+              </div>
+              <div className="trial-copy">
+                <span className="trial-eyebrow">
+                  <Sparkles size={16} />
+                  A Little Extra Welcome
+                </span>
+                <h2>7 Days FREE Trial Classes – Join Now!</h2>
+                <p>
+                  Come meet our teachers, explore our teaching style, and find the right learning
+                  fit for your child.
+                </p>
+              </div>
+              <button
+                type="button"
+                className="button button-navy"
+                onClick={() => navigateToSection("free-classes")}
+              >
+                Claim Free Trial
+                <ArrowRight size={17} />
+              </button>
+            </div>
+          </section>
+
+          <section className="section faq-section" id="faq">
+            <div className="page-shell faq-grid">
+              <Reveal className="faq-heading">
+                <p className="eyebrow">
+                  <span className="eyebrow-dot" />
+                  FAQ
+                </p>
+                <h2>Frequently Asked Questions</h2>
+                <p className="section-description">
+                  Find quick answers in Hindi to common parent and student questions about classes,
+                  mediums, weekly tests, and admissions.
+                </p>
+                <button
+                  type="button"
+                  className="button button-navy"
+                  onClick={() => openEnquiryModal()}
+                >
+                  <MessageCircle size={16} />
+                  Ask a Question
+                </button>
+              </Reveal>
+
+              <Reveal className="faq-list" delay={0.08}>
+                {faqs.map((faq, index) => {
+                  const isOpen = openFaqIndex === index;
+                  const panelId = `faq-panel-${faq.id}`;
+                  const buttonId = `faq-button-${faq.id}`;
+                  return (
+                    <div
+                      key={faq.id}
+                      className={`faq-item ${isOpen ? "faq-item-open" : ""}`}
+                    >
+                      <button
+                        type="button"
+                        id={buttonId}
+                        className="faq-trigger"
+                        aria-expanded={isOpen}
+                        aria-controls={panelId}
+                        onClick={() => setOpenFaqIndex(isOpen ? null : index)}
+                      >
+                        <span className="faq-question-wrap">
+                          <span className="faq-index">
+                            {String(index + 1).padStart(2, "0")}
+                          </span>
+                          <strong className="faq-hi hindi-content">{faq.question}</strong>
+                        </span>
+                        <span className="faq-chevron" aria-hidden="true">
+                          <ChevronDown size={18} />
+                        </span>
+                      </button>
+
+                      <AnimatePresence initial={false}>
+                        {isOpen && (
+                          <motion.div
+                            id={panelId}
+                            role="region"
+                            aria-labelledby={buttonId}
+                            className="faq-panel"
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+                          >
+                            <div className="faq-answer-inner hindi-content">
+                              <p>{faq.answer}</p>
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  );
+                })}
+              </Reveal>
+            </div>
+          </section>
+
+          <section className="section contact-section" id="contact">
+            <div className="page-shell contact-grid">
+              <Reveal className="contact-copy">
+                <p className="eyebrow">
+                  <span className="eyebrow-dot" />
+                  Come Say Hello
+                </p>
+                <h2>Let&apos;s talk about their next step.</h2>
+                <p className="section-description">
+                  Have questions about batches, subjects, or our 7-day free trial? We would be glad
+                  to guide you.
+                </p>
+
+                <div className="contact-details">
+                  <a href={`tel:+91${PHONE_NUMBER}`}>
+                    <span aria-hidden="true">
+                      <Phone size={19} />
+                    </span>
+                    <div>
+                      <small>Call Us</small>
+                      <strong>{FORMATTED_PHONE}</strong>
+                    </div>
+                  </a>
+                  <div className="contact-address">
+                    <span aria-hidden="true">
+                      <MapPin size={19} />
+                    </span>
+                    <div>
+                      <small>Visit Our Institute</small>
+                      <strong>{INSTITUTE_ADDRESS}</strong>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="contact-buttons">
+                  <a className="button button-navy" href={`tel:+91${PHONE_NUMBER}`}>
+                    <Phone size={16} />
+                    Call Now
+                  </a>
+                  <a
+                    className="button button-whatsapp"
+                    href={buildWhatsAppUrl(
+                      "Hello, I would like to enquire about classes at RISHI CLASSES."
+                    )}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <MessageCircle size={17} />
+                    WhatsApp Us
+                  </a>
+                </div>
+              </Reveal>
+
+              <Reveal className="map-placeholder" delay={0.1}>
+                <div className="map-paper">
+                  <div className="map-road road-one" />
+                  <div className="map-road road-two" />
+                  <div className="map-road road-three" />
+                  <div className="map-block block-one" />
+                  <div className="map-block block-two" />
+                  <div className="map-block block-three" />
+                  <div className="map-pin" aria-hidden="true">
+                    <MapPin size={24} fill="currentColor" />
+                  </div>
+                  <div className="map-card">
+                    <span className="map-card-icon" aria-hidden="true">
+                      <MapPin size={17} />
+                    </span>
+                    <div>
+                      <strong>RISHI CLASSES</strong>
+                      <small>{INSTITUTE_ADDRESS}</small>
+                    </div>
+                  </div>
+                  <div className="map-bottom-bar">
+                    <span className="map-caption">Stylized Location Map · Amaliya, Dabhel</span>
+                    <a
+                      className="map-directions-link"
+                      href={MAPS_URL}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Open in Maps
+                      <ExternalLink size={12} />
+                    </a>
+                  </div>
+                </div>
+              </Reveal>
+            </div>
+          </section>
+        </main>
+
+        <footer className="site-footer">
+          <div className="page-shell">
+            <div className="footer-main">
+              <div className="footer-brand">
+                <a
+                  href="#home"
+                  className="brand-link footer-logo-card"
+                  aria-label="RISHI CLASSES top"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    navigateToSection("home");
+                  }}
+                >
+                  <Image
+                    className="brand-logo-stacked"
+                    src="/rishi-logo-stacked.jpg"
+                    alt="RISHI CLASSES"
+                    width={768}
+                    height={768}
+                  />
+                </a>
+                <p>Better Learning, Brighter Future</p>
+                <span>
+                  Helping young minds grow with strong concepts and personal guidance, one lesson at
+                  a time.
+                </span>
+              </div>
+
+              <div className="footer-links">
+                <h3>Quick Links</h3>
+                <div>
+                  <a
+                    href="#home"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateToSection("home");
+                    }}
+                  >
+                    Home
+                  </a>
+                  <a
+                    href="#about"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateToSection("about");
+                    }}
+                  >
+                    About Us
+                  </a>
+                  <a
+                    href="#courses"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateToSection("courses");
+                    }}
+                  >
+                    Courses
+                  </a>
+                  <a
+                    href="#features"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateToSection("features");
+                    }}
+                  >
+                    Features
+                  </a>
+                  <a
+                    href="#testimonials"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateToSection("testimonials");
+                    }}
+                  >
+                    Parent Feedback
+                  </a>
+                  <a
+                    href="#free-classes"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateToSection("free-classes");
+                    }}
+                  >
+                    7-Day Free Trial
+                  </a>
+                  <a
+                    href="#faq"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateToSection("faq");
+                    }}
+                  >
+                    FAQ
+                  </a>
+                  <a
+                    href="#contact"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateToSection("contact");
+                    }}
+                  >
+                    Contact Us
+                  </a>
+                </div>
+              </div>
+
+              <div className="footer-contact">
+                <h3>Contact</h3>
+                <a href={`tel:+91${PHONE_NUMBER}`}>{FORMATTED_PHONE}</a>
+                <span>{INSTITUTE_ADDRESS}</span>
+                <a
+                  className="footer-wa"
+                  href={buildWhatsAppUrl(
+                    "Hello, I would like to connect with RISHI CLASSES."
+                  )}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <MessageCircle size={15} />
+                  Enquire on WhatsApp
+                </a>
+              </div>
+            </div>
+
+            <div className="footer-bottom">
+              <span>© 2026 RISHI CLASSES. All rights reserved.</span>
+              <span>Classes 1st–10th · English &amp; Hindi Medium</span>
+            </div>
+          </div>
+        </footer>
+
+        <div className="floating-actions" aria-label="Quick contact actions">
+          <a className="floating-call" href={`tel:+91${PHONE_NUMBER}`} aria-label="Call RISHI CLASSES">
+            <Phone size={20} />
+            <span className="floating-tooltip">Call Now</span>
+          </a>
+          <a
+            className="floating-whatsapp"
+            href={buildWhatsAppUrl(
+              "Hello, I would like to know about admission and the 7-day free trial at RISHI CLASSES."
+            )}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Enquire on WhatsApp"
+          >
+            <MessageCircle size={21} />
+            <span className="floating-tooltip">WhatsApp Enquiry</span>
+          </a>
+        </div>
+
+        <AnimatePresence>
+          {formOpen && (
+            <motion.div
+              className="modal-backdrop"
+              role="presentation"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onMouseDown={(event) => {
+                if (event.target === event.currentTarget) setFormOpen(false);
+              }}
+            >
+              <motion.section
+                className="enquiry-modal"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="form-title"
+                initial={{ opacity: 0, y: 20, scale: 0.97 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 10, scale: 0.98 }}
+                transition={{ duration: 0.24 }}
+              >
+                <button
+                  type="button"
+                  className="modal-close"
+                  aria-label="Close enquiry form"
+                  onClick={() => setFormOpen(false)}
+                >
+                  <X size={20} />
+                </button>
+
+                <div className="modal-heading">
+                  <span className="modal-icon" aria-hidden="true">
+                    <MessageCircle size={21} />
+                  </span>
+                  <p className="eyebrow">RISHI CLASSES</p>
+                  <h2 id="form-title">Start a Conversation</h2>
+                  <p>Share a few details and continue your enquiry directly on WhatsApp.</p>
+                </div>
+
+                <form onSubmit={handleEnquirySubmit} className="enquiry-form">
+                  <label>
+                    Student Name
+                    <input
+                      required
+                      name="student"
+                      autoComplete="name"
+                      placeholder="Enter student name"
+                    />
+                  </label>
+                  <label>
+                    Parent Name
+                    <input
+                      required
+                      name="parent"
+                      autoComplete="off"
+                      placeholder="Enter parent or guardian name"
+                    />
+                  </label>
+
+                  <div className="form-row">
+                    <label>
+                      Mobile Number
+                      <input
+                        required
+                        name="mobile"
+                        type="tel"
+                        inputMode="numeric"
+                        maxLength={16}
+                        placeholder="10-digit mobile number"
+                      />
+                    </label>
+                    <label>
+                      Select Class
+                      <select required name="className" defaultValue="">
+                        <option value="" disabled>
+                          Choose class
+                        </option>
+                        {Array.from({ length: 10 }, (_, index) => (
+                          <option key={index + 1} value={`Class ${index + 1}`}>
+                            {`Class ${index + 1}`}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  </div>
+
+                  <div className="form-row">
+                    <label>
+                      Preferred Medium
+                      <select required name="medium" defaultValue="">
+                        <option value="" disabled>
+                          Choose medium
+                        </option>
+                        <option value="English Medium">English Medium</option>
+                        <option value="Hindi Medium">Hindi Medium</option>
+                      </select>
+                    </label>
+                    <label>
+                      Course / Subject Interest
+                      <select
+                        name="subjects"
+                        value={selectedInterest}
+                        onChange={(e) => setSelectedInterest(e.target.value)}
+                      >
+                        {modalSubjectOptions.map((option) => (
+                          <option key={option} value={option}>
+                            {option}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  </div>
+
+                  <label>
+                    Anything else you&apos;d like us to know?
+                    <textarea
+                      name="message"
+                      rows={3}
+                      value={modalNote}
+                      onChange={(e) => setModalNote(e.target.value)}
+                      placeholder="Preferred batch timing, free trial enquiry, or questions..."
+                    />
+                  </label>
+
+                  {modalError && (
+                    <p className="form-error" role="alert">
+                      {modalError}
+                    </p>
+                  )}
+
+                  <button
+                    type="submit"
+                    className="button button-whatsapp form-submit"
+                    disabled={modalSubmitting}
+                  >
+                    {modalSubmitting ? (
+                      <Loader2 size={17} className="spin" />
+                    ) : (
+                      <MessageCircle size={17} />
+                    )}
+                    {modalSubmitting ? "Opening WhatsApp..." : "Continue on WhatsApp"}
+                    {!modalSubmitting && <ArrowRight size={16} />}
+                  </button>
+
+                  {modalSuccessUrl && (
+                    <p className="form-success" role="status">
+                      <CheckCircle2 size={15} />
+                      Message ready!{" "}
+                      <a href={modalSuccessUrl} target="_blank" rel="noreferrer">
+                        Open WhatsApp manually
+                      </a>
+                    </p>
+                  )}
+
+                  <p className="form-note">
+                    Your details are formatted into a WhatsApp message for RISHI CLASSES (
+                    <span className="nowrap">+91 {PHONE_NUMBER}</span>) and are not stored on a
+                    server.
+                  </p>
+                </form>
+              </motion.section>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <AnimatePresence>
+          {galleryOpen && (
+            <motion.div
+              className="lightbox-backdrop"
+              role="presentation"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setGalleryOpen(null)}
+            >
+              <motion.div
+                className={`lightbox-content ${galleryOpen.tone}`}
+                role="dialog"
+                aria-modal="true"
+                aria-label={galleryOpen.title}
+                initial={{ opacity: 0, scale: 0.94 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                onClick={(event) => event.stopPropagation()}
+              >
+                <button
+                  type="button"
+                  className="modal-close"
+                  aria-label="Close preview"
+                  onClick={() => setGalleryOpen(null)}
+                >
+                  <X size={20} />
+                </button>
+                <span className="lightbox-illustration" aria-hidden="true">
+                  <galleryOpen.icon />
+                </span>
+                <h2>{galleryOpen.title}</h2>
+                <p>{galleryOpen.subtitle}</p>
+                <button
+                  type="button"
+                  className="button button-navy lightbox-cta"
+                  onClick={() => {
+                    const title = galleryOpen.title;
+                    setGalleryOpen(null);
+                    openEnquiryModal(
+                      "All subjects",
+                      `I saw "${title}" on your website and would like to book a 7-day free trial class.`
+                    );
+                  }}
+                >
+                  <Sparkles size={15} />
+                  Book 7-Day Free Trial
+                </button>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </MotionConfig>
+  );
 }
