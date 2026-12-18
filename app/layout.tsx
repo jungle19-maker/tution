@@ -27,6 +27,11 @@ export const metadata: Metadata = {
   description:
     "Quality English and Hindi medium education for Classes 1st to 10th, with a special focus on Science and Mathematics. 7 days free trial classes available in Amaliya, Dabhel.",
   applicationName: "RISHI CLASSES",
+
+  verification: {
+    google: "_nhWhnesU7VgZU7qWKy_hAZQWR__8f0fK4XXk2cQCAU"
+  },
+
   keywords: [
     "RISHI CLASSES",
     "tuition classes Dabhel",
