@@ -5,6 +5,7 @@
   --yellow: #ffd24d;
   --gold-deep: #9c7100;
   --paper: #fffdf8;
+
   --surface: #f6f8fc;
   --ink: #13223b;
   --muted: #55637a;
@@ -477,12 +478,10 @@ textarea:focus-visible {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    110deg,
-    transparent 20%,
-    rgba(255, 255, 255, 0.22) 50%,
-    transparent 80%
-  );
+  background: linear-gradient(110deg,
+      transparent 20%,
+      rgba(255, 255, 255, 0.22) 50%,
+      transparent 80%);
   transform: translateX(-100%);
   animation: badgeShimmer 4.5s ease-in-out infinite;
   pointer-events: none;
@@ -928,7 +927,7 @@ textarea:focus-visible {
   color: #2c3c55;
 }
 
-.check-list li > span {
+.check-list li>span {
   width: 24px;
   height: 24px;
   border-radius: 8px;
@@ -1210,7 +1209,7 @@ textarea:focus-visible {
   border-right: 1px solid #eadca5;
 }
 
-.stats-grid > div:last-child .stat-item {
+.stats-grid>div:last-child .stat-item {
   border-right: 0;
 }
 
@@ -1470,7 +1469,7 @@ textarea:focus-visible {
   font-weight: 800;
 }
 
-.feedback-form-intro > p:last-child {
+.feedback-form-intro>p:last-child {
   margin: 0;
   color: #cad6e8;
   font-size: 14.5px;
@@ -1582,7 +1581,7 @@ textarea:focus-visible {
   box-shadow: 0 14px 32px rgba(16, 36, 73, 0.22);
 }
 
-.free-trial-copy > p {
+.free-trial-copy>p {
   max-width: 540px;
   font-size: 16px;
   line-height: 1.7;
@@ -1789,7 +1788,7 @@ textarea:focus-visible {
   color: var(--navy);
 }
 
-.personalized-card > p {
+.personalized-card>p {
   margin: 0;
   color: var(--muted);
   font-size: 14.5px;
@@ -1847,8 +1846,8 @@ textarea:focus-visible {
   margin: 0;
 }
 
-.gallery-heading > .section-description,
-.media-heading > .section-description {
+.gallery-heading>.section-description,
+.media-heading>.section-description {
   max-width: 400px;
   padding-bottom: 4px;
   margin-inline: 0;
@@ -2113,7 +2112,7 @@ textarea:focus-visible {
   color: var(--navy);
 }
 
-.achiever-avatar > svg {
+.achiever-avatar>svg {
   width: 46px;
   height: 46px;
 }
@@ -2186,7 +2185,7 @@ textarea:focus-visible {
   line-height: 1.65;
 }
 
-.trial-inner > .button {
+.trial-inner>.button {
   flex: none;
   padding-inline: 26px;
 }
@@ -2344,7 +2343,7 @@ textarea:focus-visible {
   max-width: 460px;
 }
 
-.contact-copy > .section-description {
+.contact-copy>.section-description {
   max-width: 460px;
 }
 
@@ -2354,15 +2353,15 @@ textarea:focus-visible {
   margin: 28px 0;
 }
 
-.contact-details > a,
+.contact-details>a,
 .contact-address {
   display: flex;
   align-items: center;
   gap: 14px;
 }
 
-.contact-details > a > span,
-.contact-address > span {
+.contact-details>a>span,
+.contact-address>span {
   display: grid;
   place-items: center;
   width: 46px;
@@ -2607,14 +2606,14 @@ textarea:focus-visible {
   display: block;
 }
 
-.footer-brand > p {
+.footer-brand>p {
   font-size: 16px;
   font-weight: 800;
   color: #fff;
   margin: 20px 0 8px;
 }
 
-.footer-brand > span {
+.footer-brand>span {
   font-size: 13.5px;
   line-height: 1.7;
   color: #b6c4d8;
@@ -2630,15 +2629,15 @@ textarea:focus-visible {
   margin: 4px 0 18px;
 }
 
-.footer-links > div {
+.footer-links>div {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px 20px;
 }
 
 .footer-links a,
-.footer-contact > a,
-.footer-contact > span {
+.footer-contact>a,
+.footer-contact>span {
   font-size: 13.5px;
   color: #c5d1e2;
   line-height: 1.6;
@@ -2815,7 +2814,7 @@ textarea:focus-visible {
   margin: 0 0 6px;
 }
 
-.modal-heading > p:last-child {
+.modal-heading>p:last-child {
   font-size: 13.5px;
   line-height: 1.6;
   color: var(--muted);
@@ -3085,7 +3084,7 @@ textarea:focus-visible {
   color: var(--navy);
 }
 
-.course-detail-grid article > p:not(.eyebrow) {
+.course-detail-grid article>p:not(.eyebrow) {
   color: var(--muted);
   font-size: 15.5px;
   line-height: 1.75;
@@ -3140,7 +3139,7 @@ textarea:focus-visible {
   box-shadow: 0 22px 48px rgba(16, 36, 73, 0.16);
 }
 
-.course-detail-grid aside > span {
+.course-detail-grid aside>span {
   color: var(--yellow);
   text-transform: uppercase;
   font-size: 11.5px;
@@ -3203,40 +3202,48 @@ textarea:focus-visible {
 }
 
 @keyframes float {
+
   0%,
   100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(-8px);
   }
 }
 
 @keyframes pinBounce {
+
   0%,
   100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(-6px);
   }
 }
 
 @keyframes trialBadgePulse {
+
   0%,
   100% {
     box-shadow: 0 14px 32px rgba(7, 22, 47, 0.35), 0 0 0 0 rgba(255, 210, 77, 0.25);
   }
+
   50% {
     box-shadow: 0 14px 32px rgba(7, 22, 47, 0.35), 0 0 0 8px rgba(255, 210, 77, 0);
   }
 }
 
 @keyframes badgeShimmer {
+
   0%,
   55% {
     transform: translateX(-110%);
   }
+
   100% {
     transform: translateX(130%);
   }
@@ -3264,6 +3271,7 @@ textarea:focus-visible {
 }
 
 @media (max-width: 960px) {
+
   .page-shell,
   .course-detail-shell {
     width: min(calc(100% - 44px), 780px);
@@ -3359,11 +3367,11 @@ textarea:focus-visible {
     border-bottom: 1px solid #eadca5;
   }
 
-  .stats-grid > div:nth-child(2n) .stat-item {
+  .stats-grid>div:nth-child(2n) .stat-item {
     border-right: 0;
   }
 
-  .stats-grid > div:nth-last-child(-n + 2) .stat-item {
+  .stats-grid>div:nth-last-child(-n + 2) .stat-item {
     border-bottom: 0;
   }
 
@@ -3376,8 +3384,8 @@ textarea:focus-visible {
     display: block;
   }
 
-  .gallery-heading > .section-description,
-  .media-heading > .section-description {
+  .gallery-heading>.section-description,
+  .media-heading>.section-description {
     margin-top: 12px;
   }
 
@@ -3607,7 +3615,7 @@ textarea:focus-visible {
     gap: 20px;
   }
 
-  .trial-banner-section .trial-inner > .button {
+  .trial-banner-section .trial-inner>.button {
     width: 100%;
   }
 
@@ -3684,6 +3692,7 @@ textarea:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
