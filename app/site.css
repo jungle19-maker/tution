@@ -241,6 +241,17 @@ textarea:focus-visible {
   border-color: rgba(255, 255, 255, 0.75);
 }
 
+.button-outline-dark {
+  color: var(--navy);
+  border: 1.5px solid rgba(16, 36, 73, 0.22);
+  background: #fff;
+}
+
+.button-outline-dark:hover:not(:disabled) {
+  border-color: var(--navy);
+  background: #f4f7fc;
+}
+
 .button-play {
   width: 24px;
   height: 24px;
@@ -2669,6 +2680,14 @@ textarea:focus-visible {
   margin-top: 4px;
 }
 
+.footer-maps-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #ffe17f !important;
+  font-weight: 600;
+}
+
 .footer-bottom {
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   min-height: 58px;
@@ -3190,6 +3209,183 @@ textarea:focus-visible {
   font-weight: 700;
 }
 
+/* Breadcrumbs, Study Guides & Related Links */
+.breadcrumb-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 18px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.breadcrumb-light {
+  color: #c7d5e8;
+}
+
+.breadcrumb-light a:hover {
+  color: var(--yellow);
+}
+
+.breadcrumb-light span[aria-current="page"] {
+  color: var(--yellow);
+}
+
+.guides-preview-section {
+  background: #fff;
+}
+
+.guides-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.guides-index-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.guide-preview-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 26px 24px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--paper);
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+}
+
+.guide-preview-card:hover {
+  transform: translateY(-5px);
+  border-color: #dec98c;
+  box-shadow: 0 18px 38px rgba(16, 36, 73, 0.08);
+}
+
+.guide-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.guide-category {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #fff2c4;
+  color: var(--gold-deep);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.guide-preview-card h3,
+.guide-preview-card h2 {
+  margin: 0 0 10px;
+  font-size: 19px;
+  line-height: 1.35;
+  color: var(--navy);
+  font-weight: 800;
+}
+
+.guide-preview-card p {
+  margin: 0 0 20px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--muted);
+  flex: 1;
+}
+
+.guides-bottom-cta {
+  margin-top: 44px;
+  padding: 32px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #ffe07d 0%, #f5c33b 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.guides-bottom-cta h2 {
+  margin: 0 0 8px;
+  font-size: clamp(24px, 3vw, 32px);
+  color: var(--navy);
+}
+
+.guides-bottom-cta p {
+  margin: 0;
+  color: #2c3a52;
+  font-size: 15px;
+}
+
+.guide-article-body {
+  display: grid;
+  gap: 28px;
+}
+
+.guide-article-section h2 {
+  margin: 0 0 12px;
+  font-size: clamp(22px, 2.6vw, 28px);
+  line-height: 1.25;
+  color: var(--navy);
+}
+
+.guide-article-section p {
+  margin: 0 0 14px;
+  color: #36455d;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.related-links-box {
+  margin-top: 16px;
+  padding: 24px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.related-links-box h3 {
+  margin: 0 0 14px;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.related-links-list {
+  display: grid;
+  gap: 10px;
+}
+
+.related-links-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 11px;
+  background: var(--surface);
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 700;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.related-links-list a:hover {
+  background: #fff3c7;
+  transform: translateX(3px);
+}
+
 /* Keyframes */
 .spin {
   animation: spin 0.9s linear infinite;
@@ -3355,7 +3551,9 @@ textarea:focus-visible {
   .personalized-grid,
   .results-grid,
   .achiever-grid,
-  .gallery-grid {
+  .gallery-grid,
+  .guides-preview-grid,
+  .guides-index-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -3570,8 +3768,14 @@ textarea:focus-visible {
   .personalized-grid,
   .achiever-grid,
   .gallery-grid,
-  .media-bento-grid {
+  .media-bento-grid,
+  .guides-preview-grid,
+  .guides-index-grid {
     grid-template-columns: 1fr;
+  }
+
+  .guides-bottom-cta {
+    padding: 24px 20px;
   }
 
   .course-grid-item:last-child {

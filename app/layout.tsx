@@ -1,6 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Noto_Sans_Devanagari, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+import {
+  GOOGLE_SITE_VERIFICATION,
+  SITE_NAME,
+  SITE_URL,
+} from "./site-config";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -23,7 +28,11 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "RISHI CLASSES | Better Learning, Brighter Future",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Rishi Classes Daman | Best Tuition & Coaching Classes",
+    template: `%s | ${SITE_NAME} Daman`,
+  },
   description:
     "Quality English and Hindi medium education for Classes 1st to 10th, with a special focus on Science and Mathematics. 7 days free trial classes available in Amaliya, Dabhel.",
   applicationName: "RISHI CLASSES",
@@ -33,20 +42,31 @@ export const metadata: Metadata = {
   },
 
   keywords: [
-    "RISHI CLASSES",
-    "tuition classes Dabhel",
-    "tuition classes Amaliya",
-    "English medium tuition",
-    "Hindi medium tuition",
-    "Science and Mathematics classes",
-    "7 days free trial classes",
+    "Tuition Classes in Daman",
+    "Best Tuition Classes in Daman",
+    "Best Coaching Classes in Daman",
+    "Class 1 to 10 Tuition in Daman",
+    "Primary School Tuition in Daman",
+    "English Medium Tuition in Daman",
+    "Maths and Science Tuition in Daman",
+    "After School Coaching in Daman",
+    "RISHI CLASSES Dabhel Amaliya",
+    "7 Days Free Classes Daman",
   ],
   openGraph: {
-    title: "RISHI CLASSES | Better Learning, Brighter Future",
+    title: "Rishi Classes Daman | Best Tuition & Coaching Classes",
     description:
-      "Concept-based learning and personal attention for Classes 1st to 10th in Amaliya, Dabhel.",
-    type: "website",
+      "Tuition classes in Daman (Amaliya, Dabhel) for Classes 1st to 10th in English & Hindi Medium, featuring Maths & Science focus, weekly Saturday tests, and 7 days of free classes.",
+    url: "/",
+    siteName: `${SITE_NAME} Daman`,
     locale: "en_IN",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Rishi Classes Daman | Best Tuition & Coaching Classes",
+    description:
+      "Classes 1st to 10th English & Hindi Medium tuition in Amaliya, Dabhel, Daman with Maths & Science special focus and 7 days of free classes.",
   },
 };
 

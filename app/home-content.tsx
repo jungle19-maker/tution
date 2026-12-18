@@ -40,6 +40,14 @@ import {
   UserRound,
   X,
 } from "lucide-react";
+import { studyGuides } from "./guides-content";
+import {
+  FORMATTED_PHONE,
+  GOOGLE_BUSINESS_PROFILE_URL,
+  GOOGLE_MAPS_URL,
+  INSTITUTE_ADDRESS,
+  PHONE_NUMBER,
+} from "./site-config";
 import {
   achievementPlaceholders,
   faqs,
@@ -48,12 +56,6 @@ import {
 } from "./site-content";
 
 type IconType = typeof BookOpen;
-
-const PHONE_NUMBER = "6355857469";
-const FORMATTED_PHONE = "+91 6355857469";
-const INSTITUTE_ADDRESS = "2nd Floor, Sagar B Building, Amaliya, Dabhel";
-const MAPS_URL =
-  "https://www.google.com/maps/search/?api=1&query=Sagar+B+Building+Amaliya+Dabhel";
 
 const navItems = [
   { id: "home", label: "Home" },
@@ -75,36 +77,36 @@ const courseContent: {
   {
     icon: BookOpen,
     title: "Primary Classes",
-    range: "Classes 1st–5th",
-    detail: "Strong foundations across reading, writing, and core subjects.",
+    range: "Classes 1st–5th · Primary Tuition",
+    detail: "Strong primary school tuition foundations in reading, writing, and core subjects.",
     tone: "peach",
   },
   {
     icon: Pencil,
     title: "Middle Classes",
-    range: "Classes 6th–8th",
-    detail: "Build steady confidence and clarity as subjects expand.",
+    range: "Classes 6th–8th · Concept Clarity",
+    detail: "Build steady confidence and clarity across subjects as school topics expand.",
     tone: "mint",
   },
   {
     icon: GraduationCap,
     title: "Secondary Classes",
-    range: "Classes 9th–10th",
-    detail: "Focused preparation and guided practice for crucial school years.",
+    range: "Classes 9th–10th · Board Readiness",
+    detail: "Focused preparation, written revision, and guided practice for crucial school years.",
     tone: "lavender",
   },
   {
     icon: Atom,
     title: "Mathematics Special",
     range: "Concepts · Practice · Confidence",
-    detail: "Step-by-step problem solving that removes fear of Maths.",
+    detail: "Step-by-step Maths tuition in Daman that removes fear and builds speed.",
     tone: "yellow",
   },
   {
     icon: FlaskConical,
     title: "Science Special",
     range: "Explore · Understand · Apply",
-    detail: "Clear conceptual understanding of everyday scientific ideas.",
+    detail: "Clear conceptual Science tuition connecting textbook ideas to everyday logic.",
     tone: "blue",
   },
 ];
@@ -113,24 +115,24 @@ const featuresList = [
   {
     icon: Heart,
     title: "Personal Attention",
-    detail: "Guidance shaped around every student's pace and learning needs.",
+    detail: "Guidance shaped around every student's pace, doubts, and learning needs.",
     tag: "Our Priority",
   },
   {
     icon: Check,
-    title: "Weekly Tests",
-    detail: "Short, structured Saturday tests to practice, measure, and reflect.",
+    title: "Weekly Progress Tracking",
+    detail: "Short, structured Saturday tests to practice, evaluate, and improve consistently.",
     tag: "Every Saturday",
   },
   {
     icon: Microscope,
-    title: "Science & Maths Special",
-    detail: "Extra focus on building deep, lasting foundations in core subjects.",
+    title: "Maths & Science Tuition",
+    detail: "Extra focus on building deep, lasting foundations in core Maths and Science topics.",
   },
   {
     icon: Languages,
     title: "English & Hindi Medium",
-    detail: "Comfortable medium-specific instruction tailored to each student.",
+    detail: "Comfortable medium-specific instruction tailored to each student in Daman.",
   },
   {
     icon: Lightbulb,
@@ -139,16 +141,16 @@ const featuresList = [
   },
   {
     icon: Sparkles,
-    title: "Supportive Environment",
-    detail: "A welcoming classroom where asking questions is always encouraged.",
+    title: "Supportive Coaching Space",
+    detail: "A welcoming after-school classroom where asking questions is always encouraged.",
   },
 ];
 
 const statsList = [
   { value: "1st–10th", label: "Classes Covered" },
   { value: "2 Mediums", label: "English & Hindi" },
-  { value: "Every Saturday", label: "Weekly Practice Tests" },
-  { value: "7 Days Free", label: "Trial Classes for New Students" },
+  { value: "Every Saturday", label: "Weekly Progress Tests" },
+  { value: "7 Days Free", label: "Free Classes for New Students" },
 ];
 
 const resultsCards = [
@@ -274,9 +276,9 @@ export default function HomeContent() {
   const [modalSubmitting, setModalSubmitting] = useState(false);
   const [modalSuccessUrl, setModalSuccessUrl] = useState("");
 
-  const [trialError, setTrialError] = useState("");
-  const [trialSubmitting, setTrialSubmitting] = useState(false);
-  const [trialSuccessUrl, setTrialSuccessUrl] = useState("");
+  const [freeClassError, setFreeClassError] = useState("");
+  const [freeClassSubmitting, setFreeClassSubmitting] = useState(false);
+  const [freeClassSuccessUrl, setFreeClassSuccessUrl] = useState("");
 
   const [feedbackSubmitting, setFeedbackSubmitting] = useState(false);
   const [feedbackSuccessUrl, setFeedbackSuccessUrl] = useState("");
@@ -349,9 +351,7 @@ export default function HomeContent() {
     if (!hasOverlay) return;
 
     const previousOverflow = document.body.style.overflow;
-    if (formOpen || galleryOpen !== null || menuOpen) {
-      document.body.style.overflow = "hidden";
-    }
+    document.body.style.overflow = "hidden";
 
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -414,7 +414,7 @@ export default function HomeContent() {
     ];
 
     const message = [
-      "New Admission Enquiry — RISHI CLASSES",
+      "New Admission Enquiry — RISHI CLASSES Daman",
       ...fields.map(([label, key]) => `${label}: ${values[key] || "—"}`),
     ].join("\n");
 
@@ -427,23 +427,23 @@ export default function HomeContent() {
     }, 350);
   };
 
-  const handleFreeTrialSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleFreeClassSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
     const mobile = String(data.get("mobile") ?? "").replace(/\D/g, "");
 
     if (mobile.length !== 10) {
-      setTrialError("Please enter a valid 10-digit parent mobile number.");
+      setFreeClassError("Please enter a valid 10-digit parent mobile number.");
       return;
     }
 
-    setTrialError("");
-    setTrialSubmitting(true);
+    setFreeClassError("");
+    setFreeClassSubmitting(true);
 
     const values = Object.fromEntries(data.entries()) as Record<string, string>;
     const message = [
-      "7 Days FREE Trial Class Registration — RISHI CLASSES",
+      "7 Days FREE Class Registration — RISHI CLASSES Daman",
       `Student: ${values.student || "—"}`,
       `Parent Mobile: ${mobile}`,
       `Class: ${values.className ? `Class ${values.className}` : "—"}`,
@@ -452,10 +452,10 @@ export default function HomeContent() {
 
     const url = buildWhatsAppUrl(message);
     window.open(url, "_blank", "noopener,noreferrer");
-    setTrialSuccessUrl(url);
+    setFreeClassSuccessUrl(url);
     form.reset();
     window.setTimeout(() => {
-      setTrialSubmitting(false);
+      setFreeClassSubmitting(false);
     }, 350);
   };
 
@@ -469,7 +469,7 @@ export default function HomeContent() {
 
     setFeedbackSubmitting(true);
     const message = [
-      "Parent Feedback — RISHI CLASSES",
+      "Parent Feedback — RISHI CLASSES Daman",
       `Parent Name: ${parent || "—"}`,
       `Student Class: ${studentClass || "—"}`,
       `Feedback: ${feedback || "—"}`,
@@ -506,7 +506,7 @@ export default function HomeContent() {
             <a
               className="brand-link"
               href="#home"
-              aria-label="RISHI CLASSES home"
+              aria-label="RISHI CLASSES Daman home"
               onClick={(event) => {
                 event.preventDefault();
                 navigateToSection("home");
@@ -515,10 +515,10 @@ export default function HomeContent() {
               <span className="brand-mark">
                 <Image
                   className="brand-logo-horizontal"
-                  src="/rishi-logo-horizontal.jpg"
-                  alt="RISHI CLASSES"
-                  width={1344}
-                  height={768}
+                  src="/rishi-classes-daman-logo.webp"
+                  alt="RISHI CLASSES — Tuition Classes in Daman logo"
+                  width={1257}
+                  height={492}
                   preload
                 />
               </span>
@@ -546,7 +546,7 @@ export default function HomeContent() {
                 className="button button-yellow header-admission"
                 onClick={() => openEnquiryModal()}
               >
-                <span>7-Day Free Trial</span>
+                <span>7-Day Free Class</span>
                 <ArrowRight size={15} />
               </button>
               <button
@@ -598,6 +598,10 @@ export default function HomeContent() {
                       <ArrowRight size={15} />
                     </a>
                   ))}
+                  <Link href="/guides" onClick={() => setMenuOpen(false)}>
+                    <span>Study Guides</span>
+                    <ArrowRight size={15} />
+                  </Link>
                 </div>
                 <div className="mobile-nav-footer">
                   <button
@@ -606,7 +610,7 @@ export default function HomeContent() {
                     onClick={() => navigateToSection("free-classes")}
                   >
                     <Sparkles size={16} />
-                    7 Days FREE Trial Classes – Join Now!
+                    7 Days FREE Classes – Join Now!
                   </button>
                   <div className="mobile-nav-quick">
                     <a className="button button-navy" href={`tel:+91${PHONE_NUMBER}`}>
@@ -616,7 +620,7 @@ export default function HomeContent() {
                     <a
                       className="button button-whatsapp"
                       href={buildWhatsAppUrl(
-                        "Hello, I would like to enquire about admissions at RISHI CLASSES."
+                        "Hello, I would like to enquire about tuition classes in Daman at RISHI CLASSES."
                       )}
                       target="_blank"
                       rel="noreferrer"
@@ -643,7 +647,7 @@ export default function HomeContent() {
                   className="eyebrow eyebrow-light"
                 >
                   <span className="eyebrow-dot" />
-                  Admissions Open · Amaliya, Dabhel
+                  Admissions Open · Amaliya, Dabhel, Daman
                 </motion.div>
 
                 <motion.a
@@ -661,7 +665,7 @@ export default function HomeContent() {
                     <Sparkles size={15} />
                   </span>
                   <span className="trial-badge-copy">
-                    <strong>7 Days FREE Trial Classes</strong>
+                    <strong>7 Days FREE Classes</strong>
                     <span className="trial-badge-sep">–</span>
                     <span className="trial-badge-cta">Join Now!</span>
                   </span>
@@ -673,7 +677,7 @@ export default function HomeContent() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.65, delay: 0.18 }}
                 >
-                  Build Your Future With <span>RISHI CLASSES</span>
+                  Tuition Classes in Daman <span>With RISHI CLASSES</span>
                 </motion.h1>
 
                 <motion.p
@@ -682,9 +686,9 @@ export default function HomeContent() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: 0.28 }}
                 >
-                  Quality English &amp; Hindi medium education for Classes 1st to 10th, with
-                  concept-based teaching, weekly tests, and a special focus on Science and
-                  Mathematics.
+                  After-school coaching in Amaliya, Dabhel, Daman for Classes 1st to 10th (English
+                  &amp; Hindi Medium), with Maths &amp; Science focus, personal attention, weekly
+                  progress tracking, and 7 days of free classes.
                 </motion.p>
 
                 <motion.div
@@ -725,7 +729,7 @@ export default function HomeContent() {
                   <span className="proof-icon" aria-hidden="true">
                     <Heart size={15} fill="currentColor" />
                   </span>
-                  <span>Learning that feels personal · Trusted by local families</span>
+                  <span>Learning that feels personal · Trusted by Daman families</span>
                   <span className="proof-stars" role="img" aria-label="Rated 5 out of 5">
                     <Star aria-hidden="true" />
                     <Star aria-hidden="true" />
@@ -752,10 +756,10 @@ export default function HomeContent() {
 
                 <div className="hero-emblem-card">
                   <Image
-                    src="/rishi-logo-mark.jpg"
-                    alt="RISHI CLASSES emblem combining Pi and R inside orbital rings"
-                    width={360}
-                    height={360}
+                    src="/rishi-classes-daman-emblem.webp"
+                    alt="RISHI CLASSES Daman emblem featuring Pi and R symbol for Maths and Science coaching"
+                    width={768}
+                    height={768}
                     preload
                     className="hero-emblem-img"
                   />
@@ -814,7 +818,7 @@ export default function HomeContent() {
             <div className="page-shell intro-inner">
               <span>
                 <GraduationCap aria-hidden="true" />
-                Classes 1st to 10th
+                Class 1 to 10 Tuition
               </span>
               <i aria-hidden="true" />
               <span>
@@ -824,7 +828,7 @@ export default function HomeContent() {
               <i aria-hidden="true" />
               <span>
                 <Microscope aria-hidden="true" />
-                Science &amp; Mathematics
+                Maths &amp; Science Focus
               </span>
               <i aria-hidden="true" />
               <span>
@@ -859,21 +863,22 @@ export default function HomeContent() {
               <Reveal className="about-copy" delay={0.08}>
                 <p className="eyebrow">
                   <span className="eyebrow-dot" />
-                  About Us
+                  About Us · Amaliya, Dabhel, Daman
                 </p>
                 <h2>Good learning starts with the right foundation.</h2>
                 <p className="section-description">
-                  At RISHI CLASSES, we make learning clear, encouraging, and meaningful. Every
-                  student deserves the time and guidance to ask questions freely, understand core
-                  concepts, and grow with genuine confidence.
+                  At RISHI CLASSES, we offer thoughtful after-school coaching in Daman that makes
+                  learning clear, encouraging, and meaningful. Every student in Classes 1st to 10th
+                  receives personal attention to ask questions freely, understand core concepts, and
+                  grow steadily with weekly student progress tracking.
                 </p>
                 <ul className="check-list">
                   {[
-                    "Structured batches for Classes 1st–10th",
-                    "Both English & Hindi Medium support",
-                    "Concept-based teaching rather than rote learning",
-                    "Individual attention to every student's progress",
-                    "Strong foundation building in Mathematics & Science",
+                    "Structured Class 1 to 10 tuition in Daman",
+                    "English & Hindi Medium tuition support",
+                    "Concept-based learning rather than rote memorization",
+                    "Individual attention & steady progress tracking",
+                    "Strong foundations in Maths and Science",
                   ].map((point) => (
                     <li key={point}>
                       <span aria-hidden="true">
@@ -905,10 +910,11 @@ export default function HomeContent() {
                   <span className="eyebrow-dot" />
                   Learning Pathways
                 </p>
-                <h2>The right support for every step.</h2>
+                <h2>The right coaching support for every step.</h2>
                 <p className="section-description">
-                  Focused classroom teaching that meets students at their level and helps them move
-                  forward with confidence.
+                  Focused classroom tuition in Daman that meets students at their level—from
+                  primary school tuition to Class 10 board readiness—and helps them move forward
+                  with confidence.
                 </p>
               </Reveal>
 
@@ -945,7 +951,7 @@ export default function HomeContent() {
                           onClick={() =>
                             openEnquiryModal(
                               interestLabel,
-                              `I would like to know more about ${course.title} (${course.range}).`
+                              `I would like to know more about ${course.title} at RISHI CLASSES Daman.`
                             )
                           }
                         >
@@ -969,8 +975,8 @@ export default function HomeContent() {
                 </p>
                 <h2>Small things that make a big difference.</h2>
                 <p className="section-description">
-                  A caring, consistent approach helps students feel confident inside and outside the
-                  classroom.
+                  A caring, consistent coaching approach helps students in Daman feel confident
+                  inside and outside the school classroom.
                 </p>
               </Reveal>
 
@@ -1065,8 +1071,8 @@ export default function HomeContent() {
                 </p>
                 <h2>Parent Feedback</h2>
                 <p className="section-description">
-                  Read what parents share in their own words about our concept clarity, personal
-                  attention, and regular weekly progress updates.
+                  Read what parents across Amaliya, Dabhel, and Daman share about our concept
+                  clarity, personal attention, and regular weekly progress updates.
                 </p>
               </Reveal>
 
@@ -1111,7 +1117,7 @@ export default function HomeContent() {
                   <h3>Submit Parent Feedback</h3>
                   <p>
                     Are you a parent at RISHI CLASSES? Share your experience directly with us via
-                    WhatsApp.
+                    WhatsApp or leave a genuine Google review.
                   </p>
                 </div>
 
@@ -1170,11 +1176,11 @@ export default function HomeContent() {
                 </span>
                 <h2>Build a Better Learning Journey</h2>
                 <div className="free-trial-highlight">
-                  7 Days FREE Trial Classes – Join Now!
+                  7 Days FREE Classes – Join Now!
                 </div>
                 <p>
                   Let your child experience our classroom environment, teaching clarity, and personal
-                  guidance for a full week before making an admission decision.
+                  guidance for a full week before making an admission decision in Daman.
                 </p>
                 <div className="free-trial-points">
                   <span>
@@ -1194,11 +1200,11 @@ export default function HomeContent() {
 
               <Reveal className="free-trial-form-card" delay={0.08}>
                 <div className="trial-form-header">
-                  <h3>Book Your 7-Day Free Trial</h3>
+                  <h3>Book Your 7-Day Free Class</h3>
                   <p>Fill in quick details to confirm your slot on WhatsApp.</p>
                 </div>
 
-                <form onSubmit={handleFreeTrialSubmit}>
+                <form onSubmit={handleFreeClassSubmit}>
                   <label>
                     Student Name
                     <input
@@ -1245,31 +1251,31 @@ export default function HomeContent() {
                     </label>
                   </div>
 
-                  {trialError && (
+                  {freeClassError && (
                     <p className="form-error" role="alert">
-                      {trialError}
+                      {freeClassError}
                     </p>
                   )}
 
                   <button
                     type="submit"
                     className="button button-navy trial-submit-btn"
-                    disabled={trialSubmitting}
+                    disabled={freeClassSubmitting}
                   >
-                    {trialSubmitting ? (
+                    {freeClassSubmitting ? (
                       <Loader2 size={16} className="spin" />
                     ) : (
                       <MessageCircle size={16} />
                     )}
-                    {trialSubmitting ? "Preparing WhatsApp..." : "Register for Free Trial"}
-                    {!trialSubmitting && <ArrowRight size={15} />}
+                    {freeClassSubmitting ? "Preparing WhatsApp..." : "Register for Free Class"}
+                    {!freeClassSubmitting && <ArrowRight size={15} />}
                   </button>
 
-                  {trialSuccessUrl && (
+                  {freeClassSuccessUrl && (
                     <p className="form-success" role="status">
                       <CheckCircle2 size={15} />
-                      Trial details prepared!{" "}
-                      <a href={trialSuccessUrl} target="_blank" rel="noreferrer">
+                      Free class enquiry ready!{" "}
+                      <a href={freeClassSuccessUrl} target="_blank" rel="noreferrer">
                         Open WhatsApp now
                       </a>
                     </p>
@@ -1336,8 +1342,8 @@ export default function HomeContent() {
                 </p>
                 <h2>Special Courses for New Skills</h2>
                 <p className="section-description">
-                  Practical skill-building programs alongside regular school academics to help
-                  students speak better, compute faster, and master essential computer tools.
+                  Practical skill-building programs alongside regular school academics in Daman to
+                  help students speak better, compute faster, and master essential computer tools.
                 </p>
               </Reveal>
 
@@ -1387,7 +1393,7 @@ export default function HomeContent() {
                 </div>
                 <p className="section-description">
                   A look at the moments, student activities, and classroom atmosphere that make
-                  learning enjoyable.
+                  learning enjoyable in Dabhel, Daman.
                 </p>
               </Reveal>
 
@@ -1403,7 +1409,7 @@ export default function HomeContent() {
                           setGalleryOpen({
                             title: item.label,
                             subtitle:
-                              "Verified classroom photos are being curated and will be uploaded soon. Visit our center or book a free trial class to experience it in person.",
+                              "Verified classroom photos are being curated and will be uploaded soon. Visit our center or book a 7-day free class to experience it in person.",
                             tone: item.tone,
                             icon: Icon,
                           })
@@ -1460,7 +1466,7 @@ export default function HomeContent() {
                           setGalleryOpen({
                             title: item.title,
                             subtitle: isVideo
-                              ? "Classroom demo videos will be added soon. Join our 7-day free trial to attend a live session!"
+                              ? "Classroom demo videos will be added soon. Join our 7-day free class to attend a live session!"
                               : "Verified classroom photos will appear here soon. Contact us on WhatsApp to visit the institute.",
                             tone: isVideo ? "gallery-blue" : "gallery-gold",
                             isVideo,
@@ -1525,6 +1531,43 @@ export default function HomeContent() {
             </div>
           </section>
 
+          <section className="section guides-preview-section" id="study-guides">
+            <div className="page-shell">
+              <Reveal className="section-heading gallery-heading">
+                <div>
+                  <p className="eyebrow">
+                    <span className="eyebrow-dot" />
+                    Parent &amp; Student Resources
+                  </p>
+                  <h2>Helpful Study Guides for Daman Families</h2>
+                </div>
+                <Link className="text-link" href="/guides">
+                  View all study guides
+                  <ArrowRight size={17} />
+                </Link>
+              </Reveal>
+
+              <div className="guides-preview-grid">
+                {studyGuides.slice(0, 3).map((guide, index) => (
+                  <Reveal key={guide.slug} delay={index * 0.06}>
+                    <article className="guide-preview-card">
+                      <div className="guide-card-meta">
+                        <span className="guide-category">{guide.category}</span>
+                        <span>{guide.readTime}</span>
+                      </div>
+                      <h3>{guide.title}</h3>
+                      <p>{guide.excerpt}</p>
+                      <Link className="course-link" href={`/guides/${guide.slug}`}>
+                        Read guide
+                        <ArrowRight size={15} />
+                      </Link>
+                    </article>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          </section>
+
           <section className="trial-section trial-banner-section">
             <div className="page-shell trial-inner">
               <div className="trial-spark trial-spark-a" aria-hidden="true">
@@ -1538,10 +1581,10 @@ export default function HomeContent() {
                   <Sparkles size={16} />
                   A Little Extra Welcome
                 </span>
-                <h2>7 Days FREE Trial Classes – Join Now!</h2>
+                <h2>7 Days FREE Classes – Join Now!</h2>
                 <p>
-                  Come meet our teachers, explore our teaching style, and find the right learning
-                  fit for your child.
+                  Come meet our teachers in Amaliya, Dabhel, explore our teaching style, and find
+                  the right learning fit for your child.
                 </p>
               </div>
               <button
@@ -1549,7 +1592,7 @@ export default function HomeContent() {
                 className="button button-navy"
                 onClick={() => navigateToSection("free-classes")}
               >
-                Claim Free Trial
+                Claim Free Class
                 <ArrowRight size={17} />
               </button>
             </div>
@@ -1565,7 +1608,7 @@ export default function HomeContent() {
                 <h2>Frequently Asked Questions</h2>
                 <p className="section-description">
                   Find quick answers in Hindi to common parent and student questions about classes,
-                  mediums, weekly tests, and admissions.
+                  mediums, weekly tests, and our 7 days of free classes in Daman.
                 </p>
                 <button
                   type="button"
@@ -1640,8 +1683,8 @@ export default function HomeContent() {
                 </p>
                 <h2>Let&apos;s talk about their next step.</h2>
                 <p className="section-description">
-                  Have questions about batches, subjects, or our 7-day free trial? We would be glad
-                  to guide you.
+                  Looking for tuition classes in Daman? Visit our center in Amaliya, Dabhel or reach
+                  out for batches, subjects, and our 7 days of free classes.
                 </p>
 
                 <div className="contact-details">
@@ -1673,13 +1716,22 @@ export default function HomeContent() {
                   <a
                     className="button button-whatsapp"
                     href={buildWhatsAppUrl(
-                      "Hello, I would like to enquire about classes at RISHI CLASSES."
+                      "Hello, I would like to enquire about tuition classes in Daman at RISHI CLASSES."
                     )}
                     target="_blank"
                     rel="noreferrer"
                   >
                     <MessageCircle size={17} />
                     WhatsApp Us
+                  </a>
+                  <a
+                    className="button button-outline-dark"
+                    href={GOOGLE_BUSINESS_PROFILE_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <MapPin size={16} />
+                    Google Profile &amp; Reviews
                   </a>
                 </div>
               </Reveal>
@@ -1705,10 +1757,10 @@ export default function HomeContent() {
                     </div>
                   </div>
                   <div className="map-bottom-bar">
-                    <span className="map-caption">Stylized Location Map · Amaliya, Dabhel</span>
+                    <span className="map-caption">Stylized Location Map · Amaliya, Dabhel, Daman</span>
                     <a
                       className="map-directions-link"
-                      href={MAPS_URL}
+                      href={GOOGLE_MAPS_URL}
                       target="_blank"
                       rel="noreferrer"
                     >
@@ -1737,16 +1789,16 @@ export default function HomeContent() {
                 >
                   <Image
                     className="brand-logo-stacked"
-                    src="/rishi-logo-stacked.jpg"
-                    alt="RISHI CLASSES"
+                    src="/rishi-classes-daman-stacked-logo.webp"
+                    alt="RISHI CLASSES Amaliya Dabhel Daman official logo"
                     width={768}
                     height={768}
                   />
                 </a>
                 <p>Better Learning, Brighter Future</p>
                 <span>
-                  Helping young minds grow with strong concepts and personal guidance, one lesson at
-                  a time.
+                  Trusted tuition classes in Amaliya, Dabhel, Daman helping students in Classes 1st
+                  to 10th grow with strong concepts and personal attention.
                 </span>
               </div>
 
@@ -1805,8 +1857,9 @@ export default function HomeContent() {
                       navigateToSection("free-classes");
                     }}
                   >
-                    7-Day Free Trial
+                    7-Day Free Class
                   </a>
+                  <Link href="/guides">Study Guides</Link>
                   <a
                     href="#faq"
                     onClick={(e) => {
@@ -1835,7 +1888,7 @@ export default function HomeContent() {
                 <a
                   className="footer-wa"
                   href={buildWhatsAppUrl(
-                    "Hello, I would like to connect with RISHI CLASSES."
+                    "Hello, I would like to connect with RISHI CLASSES in Daman."
                   )}
                   target="_blank"
                   rel="noreferrer"
@@ -1843,11 +1896,20 @@ export default function HomeContent() {
                   <MessageCircle size={15} />
                   Enquire on WhatsApp
                 </a>
+                <a
+                  className="footer-maps-link"
+                  href={GOOGLE_BUSINESS_PROFILE_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <ExternalLink size={14} />
+                  Find &amp; Review Us on Google
+                </a>
               </div>
             </div>
 
             <div className="footer-bottom">
-              <span>© 2026 RISHI CLASSES. All rights reserved.</span>
+              <span>© 2026 RISHI CLASSES, Daman. All rights reserved.</span>
               <span>Classes 1st–10th · English &amp; Hindi Medium</span>
             </div>
           </div>
@@ -1861,7 +1923,7 @@ export default function HomeContent() {
           <a
             className="floating-whatsapp"
             href={buildWhatsAppUrl(
-              "Hello, I would like to know about admission and the 7-day free trial at RISHI CLASSES."
+              "Hello, I would like to know about admission and the 7-day free class at RISHI CLASSES."
             )}
             target="_blank"
             rel="noreferrer"
@@ -1907,7 +1969,7 @@ export default function HomeContent() {
                   <span className="modal-icon" aria-hidden="true">
                     <MessageCircle size={21} />
                   </span>
-                  <p className="eyebrow">RISHI CLASSES</p>
+                  <p className="eyebrow">RISHI CLASSES · DAMAN</p>
                   <h2 id="form-title">Start a Conversation</h2>
                   <p>Share a few details and continue your enquiry directly on WhatsApp.</p>
                 </div>
@@ -1993,7 +2055,7 @@ export default function HomeContent() {
                       rows={3}
                       value={modalNote}
                       onChange={(e) => setModalNote(e.target.value)}
-                      placeholder="Preferred batch timing, free trial enquiry, or questions..."
+                      placeholder="Preferred batch timing, free class enquiry, or questions..."
                     />
                   </label>
 
@@ -2079,12 +2141,12 @@ export default function HomeContent() {
                     setGalleryOpen(null);
                     openEnquiryModal(
                       "All subjects",
-                      `I saw "${title}" on your website and would like to book a 7-day free trial class.`
+                      `I saw "${title}" on your website and would like to book a 7-day free class.`
                     );
                   }}
                 >
                   <Sparkles size={15} />
-                  Book 7-Day Free Trial
+                  Book 7-Day Free Class
                 </button>
               </motion.div>
             </motion.div>
