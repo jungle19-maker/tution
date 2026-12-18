@@ -14,6 +14,8 @@ export type FaqItem = {
 export type PersonalizedCourse = {
   slug: string;
   title: string;
+  seoTitle: string;
+  seoDescription: string;
   tagline: string;
   overview: string;
   audience: string;
@@ -47,7 +49,7 @@ export const testimonials: TestimonialItem[] = [
     studentClass: "Class 6 Parent",
     medium: "Hindi Medium",
     feedback:
-      "7 दिनों की फ्री ट्रायल क्लास देखकर ही हमें पढ़ाने का तरीका बहुत पसंद आया। बच्चों की कमज़ोरियों को समझकर उन पर मेहनत की जाती है, जिससे अभिभावकों को पूरा भरोसा मिलता है।",
+      "7 दिनों की फ्री क्लास देखकर ही हमें पढ़ाने का तरीका बहुत पसंद आया। बच्चों की कमज़ोरियों को समझकर उन पर मेहनत की जाती है, जिससे अभिभावकों को पूरा भरोसा मिलता है।",
   },
 ];
 
@@ -110,14 +112,14 @@ export const faqs: FaqItem[] = [
       "जी हाँ, हर बच्चे की सीखने की गति अलग होती है। इसलिए कक्षा में व्यक्तिगत मार्गदर्शन दिया जाता है और बच्चों को खुलकर सवाल पूछने के लिए प्रोत्साहित किया जाता है।",
   },
   {
-    id: "free-trial",
-    question: "क्या 7 दिनों की फ्री ट्रायल क्लास की सुविधा उपलब्ध है?",
+    id: "free-classes",
+    question: "क्या 7 दिनों की फ्री क्लास की सुविधा उपलब्ध है?",
     answer:
-      "जी हाँ, नए विद्यार्थियों के लिए 7 दिनों की निःशुल्क ट्रायल क्लास उपलब्ध है, जिससे अभिभावक और छात्र प्रवेश लेने से पहले हमारे पढ़ाने के तरीके को अनुभव कर सकें।",
+      "जी हाँ, नए विद्यार्थियों के लिए 7 दिनों की निःशुल्क कक्षा (Free Class) उपलब्ध है, जिससे अभिभावक और छात्र प्रवेश लेने से पहले हमारे पढ़ाने के तरीके को अनुभव कर सकें।",
   },
   {
     id: "enroll",
-    question: "प्रवेश या फ्री ट्रायल के लिए पंजीकरण कैसे करें?",
+    question: "प्रवेश या फ्री क्लास के लिए पंजीकरण कैसे करें?",
     answer:
       "आप 6355857469 पर सीधे कॉल कर सकते हैं या वेबसाइट पर दिए गए फॉर्म के माध्यम से व्हाट्सऐप पर अपनी जानकारी भेज सकते हैं।",
   },
@@ -125,7 +127,7 @@ export const faqs: FaqItem[] = [
     id: "location",
     question: "रिशि क्लासेस कहाँ स्थित है?",
     answer:
-      "हमारा संस्थान दूसरी मंज़िल, सागर बी बिल्डिंग, अमलिया, डाभेल (2nd Floor, Sagar B Building, Amaliya, Dabhel) में स्थित है।",
+      "हमारा संस्थान दूसरी मंज़िल, सागर बी बिल्डिंग, अमलिया, डाभेल, दमन (2nd Floor, Sagar B Building, Amaliya, Dabhel, Daman) में स्थित है।",
   },
   {
     id: "contact",
@@ -139,10 +141,14 @@ export const personalizedCourses: PersonalizedCourse[] = [
   {
     slug: "spoken-english",
     title: "Spoken English",
+    seoTitle: "Spoken English Classes in Daman | Rishi Classes Dabhel",
+    seoDescription:
+      "Build daily English speaking confidence, grammar clarity, and vocabulary at Rishi Classes in Amaliya, Dabhel, Daman. Enquire for batches and 7 days of free classes.",
     tagline: "Speak clearly and communicate with everyday confidence.",
     overview:
-      "A practical, confidence-first communication program designed to help school students form clear sentences, improve pronunciation, and speak comfortably in class and daily life. Batch timings and levels are shared during enquiry.",
-    audience: "Ideal for school students looking to build fluency and stage confidence",
+      "A practical, confidence-first communication program in Amaliya, Dabhel, Daman designed to help school students form clear sentences, improve pronunciation, and speak comfortably in class and daily life. Batch timings and levels are shared during enquiry.",
+    audience:
+      "Ideal for school students in Daman looking to build fluency and stage confidence",
     highlights: [
       "Basic English Grammar & Sentence Structure",
       "Daily Conversation Practice",
@@ -154,10 +160,14 @@ export const personalizedCourses: PersonalizedCourse[] = [
   {
     slug: "computer-basics",
     title: "Computer Basics",
+    seoTitle: "Computer Basics Course in Daman | Rishi Classes Dabhel",
+    seoDescription:
+      "Learn practical computer fundamentals, MS Word, MS Excel, PowerPoint, and internet basics at Rishi Classes in Amaliya, Dabhel, Daman. Enquire today.",
     tagline: "Build essential, hands-on digital skills for school and beyond.",
     overview:
-      "A structured beginner-friendly course introducing computer fundamentals, office productivity tools, and safe internet usage through guided practice. Confirm current batch availability with the institute before enrollment.",
-    audience: "Ideal for students starting out with computers and school project work",
+      "A structured beginner-friendly course in Amaliya, Dabhel, Daman introducing computer fundamentals, office productivity tools, and safe internet usage through guided practice. Confirm current batch availability with the institute before enrollment.",
+    audience:
+      "Ideal for school students starting out with computers and digital project work",
     highlights: [
       "Computer Fundamentals & File Management",
       "MS Word Document Formatting",
@@ -170,10 +180,14 @@ export const personalizedCourses: PersonalizedCourse[] = [
   {
     slug: "mental-maths",
     title: "Mental Maths",
+    seoTitle: "Mental Maths Classes in Daman | Vedic Maths Techniques",
+    seoDescription:
+      "Calculate faster and boost school Mathematics confidence with Mental Maths & Vedic Maths techniques at Rishi Classes in Amaliya, Dabhel, Daman.",
     tagline: "Calculate faster and sharper with smart number techniques.",
     overview:
-      "An engaging skill program focused on calculation speed, number sense, and logical thinking so students solve school mathematics problems faster and with fewer errors. Confirm batch schedules directly with the institute.",
-    audience: "Ideal for students wanting faster calculations and stronger logic",
+      "An engaging skill program in Amaliya, Dabhel, Daman focused on calculation speed, number sense, and logical thinking so students solve school mathematics problems faster and with fewer errors. Confirm batch schedules directly with the institute.",
+    audience:
+      "Ideal for students in Daman wanting faster calculations and stronger logic",
     highlights: [
       "Fast Mental Calculation Methods",
       "Vedic Maths Techniques",
