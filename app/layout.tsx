@@ -38,7 +38,9 @@ export const metadata: Metadata = {
   applicationName: "RISHI CLASSES",
 
   verification: {
-    google: "_nhWhnesU7VgZU7qWKy_hAZQWR__8f0fK4XXk2cQCAU"
+    google:
+      GOOGLE_SITE_VERIFICATION ||
+      "_nhWhnesU7VgZU7qWKy_hAZQWR__8f0fK4XXk2cQCAU",
   },
 
   keywords: [
